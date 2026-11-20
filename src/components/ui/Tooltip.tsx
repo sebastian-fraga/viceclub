@@ -248,7 +248,7 @@ export function Tooltip({
                                 transformTemplate={(_, generatedTransform) =>
                                     `${anchorTransform} ${generatedTransform}`
                                 }
-                                className="pointer-events-none z-15000 w-fit text-center whitespace-normal rounded-md bg-yellow-200 px-3.5 py-1 text-sm font-bold text-slate-900"
+                                className="pointer-events-none z-15000 w-fit text-center whitespace-normal bg-linear-120 from-slate-900 to-slate-400/20 backdrop-blur-md px-4 rounded-xs py-1.5 text-sm font-bold text-white drop-shadow-2xl drop-shadow-white/10"
                             >
                                 {label}
                             </motion.div>
