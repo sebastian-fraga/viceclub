@@ -22,9 +22,9 @@ export function ProgressBar({ progress }: ProgressBarProps) {
             </div>
 
             <div className="relative h-2.5 w-full">
-                <div className="absolute inset-0 overflow-hidden rounded-full bg-white/10">
+                <div className="absolute inset-0 overflow-hidden bg-white/10 border-black border">
                     <motion.div
-                        className="h-full rounded-full bg-(--game-accent)"
+                        className="h-full bg-(--game-accent)"
                         initial={{ width: 0 }}
                         animate={{ width: `${pct}%` }}
                         transition={{ duration: 0.35, ease: "easeOut" }}
@@ -32,7 +32,7 @@ export function ProgressBar({ progress }: ProgressBarProps) {
                 </div>
 
                 <motion.div
-                    className="absolute top-1/2 h-3.5 w-0.5 -translate-x-0.5 -translate-y-1/2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+                    className="absolute top-1/2 h-3.5 w-1 -translate-x-0.5 -translate-y-1/2 bg-(--game-accent) border border-black shadow-[0_0_8px_rgba(255,255,255,0.8)]"
                     initial={{ left: "0%" }}
                     animate={{ left: `${pct}%` }}
                     transition={{ duration: 0.35, ease: "easeOut" }}

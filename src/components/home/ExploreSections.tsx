@@ -1,4 +1,3 @@
-import { getGameMapData } from "@/lib/maps/loadMapData";
 import { getTypeMeta } from "@/components/maps/types/categories";
 import {
     GAME_SECTIONS,
@@ -8,13 +7,14 @@ import {
 import { MAP_MARKERS } from "@/data/maps/markers";
 import { useGameChecklistProgress } from "@/hooks/useGameChecklistProgress";
 import { useGameMapProgress } from "@/hooks/useGameMapProgress";
+import useLocalePath from "@/hooks/useLocalePath";
 import useT from "@/hooks/useT";
+import { getGameMapData } from "@/lib/maps/loadMapData";
 import type { Game } from "@/types/game";
 import { IconArrowUpRight, IconTools } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Title from "../ui/Title";
-import useLocalePath from "@/hooks/useLocalePath";
 
 interface Props {
     game: Game;
@@ -46,7 +46,7 @@ function getBentoClasses(sectionId: string) {
 
 export default function ExploreSections({ game, variantId }: Props) {
     const t = useT();
-    const lp = useLocalePath()
+    const lp = useLocalePath();
     const checklistProgress = useGameChecklistProgress(game.id, variantId);
     const storedMapIds = useGameMapProgress(game.id, variantId);
     const mapData = getGameMapData(game.id, variantId);
@@ -338,10 +338,10 @@ export default function ExploreSections({ game, variantId }: Props) {
                                 )}
 
                             {(isChecklist || isMap) && !isUnderConstruction && (
-                                <div className="relative mt-1 h-1.5 w-full max-w-42">
-                                    <div className="absolute inset-0 overflow-hidden rounded-full bg-white/10">
+                                <div className="relative mt-1 h-2 border border-black w-full max-w-42">
+                                    <div className="absolute inset-0 overflow-hidden bg-white/10">
                                         <div
-                                            className="h-full rounded-full bg-(--game-accent) transition-all duration-300 ease-out"
+                                            className="h-full bg-(--game-accent) transition-all duration-300 ease-out"
                                             style={{
                                                 width: `${progressPercentage}%`,
                                             }}
@@ -349,7 +349,7 @@ export default function ExploreSections({ game, variantId }: Props) {
                                     </div>
 
                                     <div
-                                        className="absolute top-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-300 ease-out"
+                                        className="absolute top-1/2 h-3 w-1 -translate-x-1/2 -translate-y-1/2 bg-(--game-accent) border border-black shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-300 ease-out"
                                         style={{
                                             left: `${progressPercentage}%`,
                                         }}
