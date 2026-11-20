@@ -296,7 +296,7 @@ export const seo: SeoMap = {
         artworks: {
             title: "Artworks de GTA 6 | Personajes y vehículos",
             description:
-                "Descarga artworks y capturas de GTA 6 con Jason, Lucia, escenarios de Leonida, vehículos y armas.",
+                "Descarga artworks y capturas de GTA 6 con Jason, Lucía, escenarios de Leonida, vehículos y armas.",
         },
         "herramientas-y-mods": {
             title: "Mods y herramientas para GTA 6",

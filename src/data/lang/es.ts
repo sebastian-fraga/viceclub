@@ -1029,7 +1029,7 @@ export default {
             paragraphs: {
                 1: "Grand Theft Auto VI es el próximo juego que será lanzado por Rockstar Games el 19 de noviembre de 2026. Corresponde al desarrollo más largo de un videojuego de la saga, habiendo pasado más de 13 años desde su antecesor.",
                 2: "El juego transcurre en el estado de Leonida, una parodia del estado de Florida. Contará con hasta 6 ubicaciones conocidas: Vice City (Miami), los Cayos de Leonida (Florida Keys), Grassrivers (Everglades), Port Gelhorn, Ambrosia y Monte Kalaga.",
-                3: "El jugador controlará a Jason Duval y Lucia Caminos, una pareja criminal que deberá enfrentarse a una conspiración criminal en su contra, confiando el uno al otro para sobrevivir.",
+                3: "El jugador controlará a Jason Duval y Lucía Caminos, una pareja criminal que deberá enfrentarse a una conspiración criminal en su contra, confiando el uno al otro para sobrevivir.",
             },
             technicalSheet: {
                 dates: {
