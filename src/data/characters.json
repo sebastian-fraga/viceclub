@@ -1512,11 +1512,14 @@
             "image": "/assets/images/characters/VI/jason.webp",
             "age": "home.characters.unknown",
             "status": "main",
+            "portrayedBy": "Dylan Rourke",
+            "portrayedByUrl": "https://www.imdb.com/name/nm4739356/",
             "quote": "home.vi.characters.1.quote"
         },
         {
             "id": "2",
-            "name": "Lucia Caminos",
+            "name": "Lucía Caminos",
+            "nameKey": "home.vi.characters.2.name",
             "role": "home.vi.characters.2.role",
             "image": "/assets/images/characters/VI/lucia.webp",
             "age": "home.characters.unknown",
@@ -1542,6 +1545,8 @@
             "role": "home.vi.characters.4.role",
             "image": "/assets/images/characters/VI/cal.webp",
             "age": "home.characters.unknown",
+            "portrayedBy": "Bobby Moynihan",
+            "portrayedByUrl": "https://www.imdb.com/name/nm1293885/",
             "status": "maleAlly",
             "quote": "home.vi.characters.4.quote"
         },
@@ -1551,6 +1556,8 @@
             "role": "home.vi.characters.5.role",
             "image": "/assets/images/characters/VI/boobie.webp",
             "age": "home.characters.unknown",
+            "portrayedBy": "Mike Forbs",
+            "portrayedByUrl": "https://www.imdb.com/name/nm7240710/",
             "status": "unknown",
             "quote": "home.vi.characters.5.quote"
         },
@@ -1559,6 +1566,8 @@
             "name": "Dre'Quan Priest",
             "role": "home.vi.characters.6.role",
             "image": "/assets/images/characters/VI/dre.webp",
+            "portrayedBy": "Naiqui Macabroad",
+            "portrayedByUrl": "https://www.imdb.com/name/nm4207965/",
             "age": "home.characters.unknown",
             "status": "unknown",
             "quote": "home.vi.characters.6.quote"
@@ -1577,6 +1586,8 @@
             "name": "Raul Bautista",
             "role": "home.vi.characters.8.role",
             "image": "/assets/images/characters/VI/raul.webp",
+            "portrayedBy": "Manny Perez",
+            "portrayedByUrl": "https://www.imdb.com/name/nm0673563/",
             "age": "home.characters.unknown",
             "status": "unknown",
             "quote": "home.vi.characters.8.quote"

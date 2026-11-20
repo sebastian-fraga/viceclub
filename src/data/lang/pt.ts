@@ -1044,6 +1044,7 @@ export default {
                 },
                 2: {
                     role: "Protagonista",
+                    name: "Lucia Caminos",
                     mission: "?",
                     quote: "🌴",
                 },
