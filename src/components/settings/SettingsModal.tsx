@@ -15,6 +15,8 @@ import useSettings from "@/hooks/useSettings";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useScrollLock } from "@/hooks/useScrollLock";
 
+import "./settings.css";
+
 interface Props {
     open: boolean;
     onClose: () => void;
@@ -89,6 +91,7 @@ export default function SettingsModal({ open, onClose }: Props) {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
                             onClick={(e) => e.stopPropagation()}
+                            id="settings-modal"
                             className="relative w-[90%] max-mobile:w-[94%] max-w-4xl h-150 max-h-[90dvh] rounded-2xl bg-[#15151F] text-white shadow-2xl shadow-black/60 flex flex-col overflow-hidden"
                         >
                             <input
