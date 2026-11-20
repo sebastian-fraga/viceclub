@@ -19,7 +19,7 @@ export default {
             hours: "Horas",
             minutes: "Minutos",
             seconds: "Segundos",
-            getOn: "Obtener en"
+            getOn: "Obtener en",
         },
         news: {
             buttons: {
@@ -1044,6 +1044,7 @@ export default {
                 },
                 2: {
                     role: "Protagonista",
+                    name: "Lucía Caminos",
                     mission: "?",
                     quote: "🌴",
                 },
