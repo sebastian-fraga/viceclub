@@ -4,7 +4,6 @@ import {
     IconLayoutSidebarLeftExpand,
     IconLayoutSidebarRightExpand,
     IconSettings,
-    IconX,
 } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -18,6 +17,7 @@ import {
 } from "@/config/games";
 
 import SidebarGame from "@/components/layout/sidebar/SidebarGame";
+import CloseButton from "@/components/ui/CloseButton";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import { useSidebarSounds } from "@/hooks/useSidebarSounds";
@@ -180,150 +180,162 @@ function Sidebar({ currentPath: initialPath }: SidebarProps) {
                 stiffness: 280,
                 damping: 28,
             }}
-            style={{
-                paddingBottom: "max(2rem, env(safe-area-inset-bottom))",
-            }}
-            className="flex flex-col fixed left-0 top-[calc(var(--header-height)+var(--banner-height))] h-[calc(100vh-var(--header-height)-var(--banner-height))] max-mobile:top-0 max-mobile:h-dvh overflow-y-auto bg-slate-950 backdrop-blur-md z-15000 max-mobile:w-full transition-[top,height] duration-700 ease-in-out scroll-sidebar border-r border-slate-200/5 pt-2"
+            className="flex flex-col fixed left-0 top-[calc(var(--header-height)+var(--banner-height))] h-[calc(100vh-var(--header-height)-var(--banner-height))] max-mobile:top-0 max-mobile:h-dvh bg-slate-950 backdrop-blur-md z-15000 max-mobile:w-full transition-[top,height] duration-700 ease-in-out border-r border-slate-200/5 pt-2"
             data-lenis-prevent
         >
             {isMobile && (
-                <button
-                    type="button"
+                <CloseButton
                     onClick={() => setMobileOpen(false)}
-                    aria-label={t("common.accessibility.closeMenu")}
-                    className="absolute top-3 right-3 z-10 mt-1 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition cursor-pointer"
-                >
-                    <IconX size={22} />
-                </button>
+                    ariaLabelKey="common.accessibility.closeMenu"
+                    variant="theme"
+                    className="absolute right-3 top-5 z-10"
+                />
             )}
 
-            <nav
-                aria-label={t("sidebar.navigation")}
-                className="flex flex-col justify-between items-stretch h-full min-h-0 gap-1 max-mobile:pt-16 p-2"
+            <div
+                className="flex-1 min-h-0 overflow-y-auto scroll-sidebar"
+                style={{
+                    paddingBottom: "max(2rem, env(safe-area-inset-bottom))",
+                }}
             >
-                <div className="flex flex-col items-stretch w-full gap-1">
-                    <Tooltip
-                        label={t("sidebar.home")}
-                        position="right"
-                        disabled={showLabels}
-                    >
-                        {isHomeActive ? (
-                            <span
-                                aria-current="page"
-                                className={clsx(
-                                    baseNavButtonStyle,
-                                    "bg-(--button-bg-hover)/60 text-indigo-300 cursor-default",
-                                )}
-                            >
-                                <IconHomeFilled size={20} />
+                <nav
+                    aria-label={t("sidebar.navigation")}
+                    className="flex flex-col justify-between items-stretch h-full min-h-0 gap-1 p-2"
+                >
+                    <div className="flex flex-col items-stretch w-full gap-1">
+                        <Tooltip
+                            label={t("sidebar.home")}
+                            position="right"
+                            disabled={showLabels}
+                        >
+                            {isHomeActive ? (
+                                <span
+                                    aria-current="page"
+                                    className={clsx(
+                                        baseNavButtonStyle,
+                                        "bg-(--button-bg-hover)/60 text-indigo-300 cursor-default max-mobile:w-[calc(100%-50px)]!",
+                                    )}
+                                >
+                                    <IconHomeFilled size={20} />
 
-                                {showLabels && <span>{t("sidebar.home")}</span>}
-                            </span>
-                        ) : (
-                            <a
-                                href={localePath(
-                                    "/",
-                                    i18n.language as Language,
-                                )}
-                                aria-label={
-                                    !showLabels ? t("sidebar.home") : undefined
-                                }
+                                    {showLabels && (
+                                        <span>{t("sidebar.home")}</span>
+                                    )}
+                                </span>
+                            ) : (
+                                <a
+                                    href={localePath(
+                                        "/",
+                                        i18n.language as Language,
+                                    )}
+                                    aria-label={
+                                        !showLabels
+                                            ? t("sidebar.home")
+                                            : undefined
+                                    }
+                                    className={clsx(
+                                        baseNavButtonStyle,
+                                        "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer",
+                                    )}
+                                >
+                                    <IconHome size={20} />
+
+                                    {showLabels && (
+                                        <span>{t("sidebar.home")}</span>
+                                    )}
+                                </a>
+                            )}
+                        </Tooltip>
+
+                        <Tooltip
+                            label={t("sidebar.settings")}
+                            position="right"
+                            disabled={showLabels}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setSettingsOpen(true)}
                                 className={clsx(
                                     baseNavButtonStyle,
                                     "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer",
                                 )}
                             >
-                                <IconHome size={20} />
+                                <IconSettings size={20} />
 
-                                {showLabels && <span>{t("sidebar.home")}</span>}
-                            </a>
+                                {showLabels && (
+                                    <span>{t("sidebar.settings")}</span>
+                                )}
+                            </button>
+                        </Tooltip>
+
+                        <div className="h-px bg-white/10 my-2 mx-1" />
+
+                        {showLabels && (
+                            <span className="px-2 py-1.5 text-[14px] font-body-condensed uppercase text-indigo-200/50">
+                                {t("sidebar.games")}
+                            </span>
                         )}
-                    </Tooltip>
 
-                    <Tooltip
-                        label={t("sidebar.settings")}
-                        position="right"
-                        disabled={showLabels}
-                    >
-                        <button
-                            type="button"
-                            onClick={() => setSettingsOpen(true)}
-                            className={clsx(
-                                baseNavButtonStyle,
-                                "text-slate-300 hover:bg-white/5 hover:text-white cursor-pointer",
-                            )}
-                        >
-                            <IconSettings size={20} />
+                        {gamesList.map((game) => (
+                            <SidebarGame
+                                key={game.id}
+                                game={game}
+                                sections={GAME_SECTIONS[game.id]}
+                                isOpen={openGame === game.id}
+                                isActiveGame={activeGame === game.id}
+                                activeSection={activeSection}
+                                showLabels={showLabels}
+                                onToggle={() => toggleGame(game.id)}
+                            />
+                        ))}
+                    </div>
 
-                            {showLabels && <span>{t("sidebar.settings")}</span>}
-                        </button>
-                    </Tooltip>
+                    <div className="flex flex-col items-stretch w-full max-mobile:hidden">
+                        <div className="h-px bg-white/10 my-3 mx-1" />
 
-                    <div className="h-px bg-white/10 my-2 mx-1" />
-
-                    {showLabels && (
-                        <span className="px-2 py-1.5 text-[14px] font-body-condensed uppercase text-indigo-200/50">
-                            {t("sidebar.games")}
-                        </span>
-                    )}
-
-                    {gamesList.map((game) => (
-                        <SidebarGame
-                            key={game.id}
-                            game={game}
-                            sections={GAME_SECTIONS[game.id]}
-                            isOpen={openGame === game.id}
-                            isActiveGame={activeGame === game.id}
-                            activeSection={activeSection}
-                            showLabels={showLabels}
-                            onToggle={() => toggleGame(game.id)}
-                        />
-                    ))}
-                </div>
-
-                <div className="flex flex-col items-stretch w-full max-mobile:hidden">
-                    <div className="h-px bg-white/10 my-3 mx-1" />
-
-                    <Tooltip
-                        label={
-                            expanded
-                                ? t("sidebar.collapse")
-                                : t("sidebar.expand")
-                        }
-                        position="right"
-                        disabled={expanded}
-                    >
-                        <button
-                            type="button"
-                            onClick={() => setExpanded((prev) => !prev)}
-                            aria-label={
+                        <Tooltip
+                            label={
                                 expanded
                                     ? t("sidebar.collapse")
                                     : t("sidebar.expand")
                             }
-                            className={clsx(
-                                baseNavButtonStyle,
-                                "text-slate-400 hover:bg-white/5 hover:text-slate-200 cursor-pointer",
-                            )}
+                            position="right"
+                            disabled={expanded}
                         >
-                            <span className="shrink-0">
-                                {expanded ? (
-                                    <div className="flex items-center gap-2">
-                                        <IconLayoutSidebarRightExpand
+                            <button
+                                type="button"
+                                onClick={() => setExpanded((prev) => !prev)}
+                                aria-label={
+                                    expanded
+                                        ? t("sidebar.collapse")
+                                        : t("sidebar.expand")
+                                }
+                                className={clsx(
+                                    baseNavButtonStyle,
+                                    "text-slate-400 hover:bg-white/5 hover:text-slate-200 cursor-pointer",
+                                )}
+                            >
+                                <span className="shrink-0">
+                                    {expanded ? (
+                                        <div className="flex items-center gap-2">
+                                            <IconLayoutSidebarRightExpand
+                                                size={20}
+                                            />
+                                            <span className="text-sm">
+                                                {t("sidebar.collapse")}
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        <IconLayoutSidebarLeftExpand
                                             size={20}
                                         />
-                                        <span className="text-sm">
-                                            {t("sidebar.collapse")}
-                                        </span>
-                                    </div>
-                                ) : (
-                                    <IconLayoutSidebarLeftExpand size={20} />
-                                )}
-                            </span>
-                        </button>
-                    </Tooltip>
-                </div>
-            </nav>
+                                    )}
+                                </span>
+                            </button>
+                        </Tooltip>
+                    </div>
+                </nav>
+            </div>
 
             <SettingsModal
                 open={settingsOpen}

@@ -9,12 +9,13 @@ import {
 } from "@/components/maps/utils/collectibleImage";
 import { getDescription } from "@/components/maps/utils/getLabels";
 import CountBadge from "@/components/ui/CountBadge";
+import CloseButton from "@/components/ui/CloseButton";
 import { useIsAtBottom } from "@/hooks/useIsAtBottom";
 import useLocale from "@/hooks/useLocale";
 import useT from "@/hooks/useT";
 import { themeToCssVars } from "@/lib/theme";
 import type { GameTheme } from "@/types/game";
-import { IconCheck, IconPhotoOff, IconX } from "@tabler/icons-react";
+import { IconCheck, IconPhotoOff } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { forwardRef, memo, useState } from "react";
 
@@ -128,16 +129,7 @@ const MapMarkerPopup = forwardRef<HTMLDivElement, MapMarkerPopupProps>(
                                     )}
                                 </div>
 
-                                <button
-                                    type="button"
-                                    onClick={onClose}
-                                    aria-label={i18n(
-                                        "common.accessibility.close",
-                                    )}
-                                    className="p-2 text-violet-300 bg-(--button-bg) cursor-pointer hover:bg-(--button-bg)/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70 transition duration-400 max-mobile:p-2 rounded-md"
-                                >
-                                    <IconX size={16} />
-                                </button>
+                                <CloseButton onClick={onClose} />
                             </div>
 
                             {collectible.description && (

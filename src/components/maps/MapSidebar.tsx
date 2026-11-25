@@ -12,7 +12,8 @@ import { useScrollLock } from "@/hooks/useScrollLock";
 import useT from "@/hooks/useT";
 import { themeToCssVars } from "@/lib/theme";
 import type { GameTheme } from "@/types/game";
-import { IconFilter, IconX } from "@tabler/icons-react";
+import { IconFilter } from "@tabler/icons-react";
+import CloseButton from "@/components/ui/CloseButton";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -183,16 +184,10 @@ export default function MapSidebar({
                                                 {i18n("maps.markers.title")}
                                             </span>
 
-                                            <button
-                                                type="button"
+                                            <CloseButton
                                                 onClick={() => setIsOpen(false)}
-                                                aria-label={t(
-                                                    "common.accessibility.closeMenu",
-                                                )}
-                                                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-white/60 transition hover:text-white"
-                                            >
-                                                <IconX size={18} />
-                                            </button>
+                                                ariaLabelKey="common.accessibility.closeMenu"
+                                            />
                                         </div>
 
                                         <div

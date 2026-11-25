@@ -5,8 +5,8 @@ import {
     IconChevronLeft,
     IconChevronRight,
     IconDownload,
-    IconX,
 } from "@tabler/icons-react";
+import CloseButton from "@/components/ui/CloseButton";
 import { useEffect, useEffectEvent, useState } from "react";
 import {
     getCaption,
@@ -148,6 +148,7 @@ export function Lightbox({
                     if (value) {
                         chunks.push(value);
                         received += value.length;
+
                         setDownloadProgress(
                             Math.min(Math.round((received / total) * 100), 100),
                         );
@@ -162,7 +163,7 @@ export function Lightbox({
 
             const link = document.createElement("a");
             link.href = blobUrl;
-            link.download = filename.replace(/\.\w+$/, ".jpg"); 
+            link.download = filename.replace(/\.\w+$/, ".jpg");
 
             document.body.appendChild(link);
             link.click();
@@ -206,13 +207,11 @@ export function Lightbox({
                     </span>
                 </div>
 
-                <button
+                <CloseButton
+                    variant="theme"
+                    size="xl"
                     onClick={handleClose}
-                    aria-label={t("common.accessibility.close")}
-                    className="rounded-full p-5 text-violet-300 bg-(--button-bg) cursor-pointer hover:bg-[#252644] transition duration-400 max-mobile:p-4"
-                >
-                    <IconX stroke={2} className="max-mobile:size-4" />
-                </button>
+                />
             </div>
 
             <div className="relative flex flex-1 items-center justify-center overflow-hidden">

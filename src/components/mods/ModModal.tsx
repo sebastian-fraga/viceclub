@@ -3,11 +3,10 @@ import ModModalButtons from "@/components/mods/ModModalButtons";
 import ModModalGallery from "@/components/mods/ModModalGallery";
 import ModModalInfo from "@/components/mods/ModModalInfo";
 import ModRequirements from "@/components/mods/ModRequirements";
+import CloseButton from "@/components/ui/CloseButton";
 import type { GameId } from "@/config/games";
 import type { ModEntry } from "@/data/mods/types";
-import useT from "@/hooks/useT";
 import { useScrollLock } from "@/hooks/useScrollLock";
-import { IconX } from "@tabler/icons-react";
 import { motion, useIsPresent } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
@@ -38,8 +37,6 @@ export default function ModModal({
     const hasRequirements =
         !!mod.requirements?.gameVersion ||
         (mod.requirements?.mods?.length ?? 0) > 0;
-
-    const t = useT();
 
     useLayoutEffect(() => {
         if (open) {
@@ -98,14 +95,7 @@ export default function ModModal({
             className="mod-dialog w-full max-w-200 max-mobile:max-w-[95vw] h-[90dvh] max-mobile:h-[95dvh] max-h-[90dvh] max-mobile:max-h-[95dvh] open:flex open:flex-col mx-auto my-auto bg-[#14141e] text-white shadow-2xl rounded-2xl pb-4 overflow-hidden"
             data-lenis-prevent
         >
-            <button
-                type="button"
-                onClick={onClose}
-                className="absolute right-4 top-4 p-2 text-slate-400 hover:text-white transition cursor-pointer z-10"
-                aria-label={t("common.accessibility.close")}
-            >
-                <IconX size={20} />
-            </button>
+            <CloseButton onClick={onClose} className="absolute right-4 top-4 z-10" />
             <div
                 ref={scrollRef}
                 className="relative flex flex-1 min-h-0 flex-col gap-6 overflow-y-scroll scroll-mod"

@@ -5,8 +5,9 @@ import { createPortal } from "react-dom";
 import { ResetProgressContent } from "@/components/settings/ResetProgressContent";
 import SettingsSections from "@/components/settings/SettingsSections";
 import { useSettingsModal } from "@/components/settings/hooks/useSettingsModal";
+import CloseButton from "@/components/ui/CloseButton";
 
-import { IconChevronLeft, IconX } from "@tabler/icons-react";
+import { IconChevronLeft } from "@tabler/icons-react";
 
 import { settingsConfig } from "@/config/settings";
 
@@ -102,14 +103,10 @@ export default function SettingsModal({ open, onClose }: Props) {
                                 onChange={handleFileSelected}
                             />
 
-                            <button
-                                type="button"
+                            <CloseButton
                                 onClick={handleClose}
-                                className="absolute right-3 top-3 p-2 text-slate-400 hover:text-white transition cursor-pointer z-10"
-                                aria-label={t("common.accessibility.close")}
-                            >
-                                <IconX size={20} />
-                            </button>
+                                className="absolute right-6 top-4 z-10"
+                            />
 
                             <div className="flex items-center gap-3 pl-6 pr-12 pt-6 max-mobile:pl-4 max-mobile:pt-4 shrink-0">
                                 {currentStep === "reset" && (
