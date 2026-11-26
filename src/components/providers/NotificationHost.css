@@ -1,0 +1,3 @@
+body:has(#settings-modal) .notification-host {
+    top: calc(var(--banner-height) + var(--header-height) - 40px);
+}
