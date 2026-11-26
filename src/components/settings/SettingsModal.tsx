@@ -105,7 +105,7 @@ export default function SettingsModal({ open, onClose }: Props) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-20000 flex items-center justify-center bg-black/85"
+                        className="fixed inset-0 z-20000 flex items-center justify-center bg-black/55"
                         onClick={handleClose}
                         data-lenis-prevent
                     >
