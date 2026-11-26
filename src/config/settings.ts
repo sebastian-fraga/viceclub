@@ -1,5 +1,6 @@
 import {
     IconAccessible,
+    IconAdjustmentsHorizontal,
     IconBrowserPlus,
     IconCalendar,
     IconClock,
@@ -7,10 +8,13 @@ import {
     IconDeviceGamepad2,
     IconDownload,
     IconGauge,
+    IconHome,
     IconLanguage,
     IconPointerFilled,
     IconRefreshAlert,
+    IconRotate,
     IconSparkle2,
+    IconTerminal2,
     IconTimezone,
     IconUpload,
     IconVolume,
@@ -25,6 +29,7 @@ export const settingsConfig: SettingsSection[] = [
     {
         id: "general",
         name: "settings.sections.general.title",
+        icon: IconAdjustmentsHorizontal,
         settings: [
             {
                 id: "language",
@@ -87,6 +92,7 @@ export const settingsConfig: SettingsSection[] = [
     {
         id: "home",
         name: "sidebar.home",
+        icon: IconHome,
         settings: [
             {
                 id: "platform-family",
@@ -108,25 +114,20 @@ export const settingsConfig: SettingsSection[] = [
         ],
     },
     {
-        id: "checklist",
-        name: "sidebar.sections.checklist",
+        id: "progress",
+        name: "settings.resetProgress.name",
+        icon: IconRotate,
         settings: [
             {
                 id: "reset-checklist",
-                name: "settings.resetProgress.name",
+                name: "sidebar.sections.checklist",
                 type: "action",
                 icon: IconRefreshAlert,
                 destructive: true,
             } satisfies ActionSetting,
-        ],
-    },
-    {
-        id: "map",
-        name: "sidebar.sections.map",
-        settings: [
             {
                 id: "reset-map",
-                name: "settings.resetProgress.name",
+                name: "sidebar.sections.map",
                 type: "action",
                 icon: IconRefreshAlert,
                 destructive: true,
@@ -136,6 +137,7 @@ export const settingsConfig: SettingsSection[] = [
     {
         id: "timeline",
         name: "sidebar.sections.timeline",
+        icon: IconClock,
         settings: [
             {
                 id: "timezone",
@@ -185,6 +187,7 @@ export const settingsConfig: SettingsSection[] = [
         id: "dev",
         name: "settings.sections.dev.title",
         hideOnProduction: true,
+        icon: IconTerminal2,
         settings: [
             {
                 id: "open-page-production",
