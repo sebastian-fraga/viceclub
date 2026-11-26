@@ -19,6 +19,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import "../styles/main.css";
 
 import CursorGlow from "@/components/layout/CursorGlow";
+import NotificationHost from "@/components/providers/NotificationHost";
 
 interface Props {
     title: string;
@@ -104,9 +105,11 @@ const OG_LOCALE = {
         <meta property="og:description" content={description} />
         <meta
             property="og:image"
-            content={game
-                ? `https://www.viceclub.app/og/${game.id}.jpg`
-                : "https://www.viceclub.app/og/fallback.jpg"}
+            content={
+                game
+                    ? `https://www.viceclub.app/og/${game.id}.jpg`
+                    : "https://www.viceclub.app/og/fallback.jpg"
+            }
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -159,6 +162,7 @@ const OG_LOCALE = {
         </div>
 
         <CursorGlow client:idle transition:persist />
+        <NotificationHost client:load transition:persist />
 
         <Footer client:visible />
         <slot name="scripts" />
