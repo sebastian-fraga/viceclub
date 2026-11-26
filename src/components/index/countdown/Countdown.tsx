@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 import CountdownTimer from "./CountdownTimer";
-import GradientBorder from "./GradientBorder";
+import Gradient from "./Gradient";
 
 import PS5Icon from "../../icons/playstation/PS5Icon";
 import XboxSeries from "../../icons/xbox/XboxSeriesIcon";
@@ -25,15 +25,13 @@ const PLATFORMS = [
         name: "PlayStation 5",
         href: "https://www.playstation.com/games/grand-theft-auto-vi/",
         Icon: PS5Icon,
-        iconClass:
-            "size-12 opacity-85 group-hover:opacity-100 transition-opacity",
+        iconClass: "size-14 max-mobile:size-12",
     },
     {
         name: "Xbox Series",
         href: "https://www.xbox.com/games/store/grand-theft-auto-vi/9nl3wwnzlzzn",
         Icon: XboxSeries,
-        iconClass:
-            "size-7 opacity-85 group-hover:opacity-100 transition-opacity",
+        iconClass: "size-7 max-mobile:size-5",
     },
 ] as const;
 
@@ -65,7 +63,7 @@ const overlayClass =
     "absolute inset-0 pointer-events-none bg-linear-to-t from-black/40 via-black/10 to-black/5 hidden max-mobile:inline";
 
 const titleClass =
-    "font-black text-[clamp(1rem,3vw,2.5rem)] max-mobile:text-[26px] leading-tight bg-linear-to-b bg-clip-text text-transparent text-balance";
+    "font-black text-[clamp(1rem,3vw,2.5rem)] max-mobile:text-[clamp(1.25rem,6.5vw,1.75rem)] leading-tight bg-linear-to-b bg-clip-text text-transparent text-balance max-mobile:text-pretty";
 
 const countingTitleClass = "from-[#7374f4] via-[#dc8ee4] to-[#e59e7a]";
 
@@ -73,15 +71,15 @@ const finishedTitleClass =
     "from-[#9295ff] via-[#f0a5f2] to-[#ffbd91] drop-shadow-[0_0_12px_rgba(220,142,228,0.45)]";
 
 const platformLinkClass =
-    "group flex flex-col items-center justify-center gap-1.5 w-56 h-18 max-mobile:w-auto max-mobile:min-w-0 max-mobile:flex-1 rounded-3xl bg-slate-900/70 backdrop-blur-sm transition-colors hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 shadow-xl shadow-yellow-100/10";
+    "group flex flex-col items-center justify-center gap-1.5 w-60 h-20 max-mobile:w-auto max-mobile:h-17 max-mobile:min-w-0 max-mobile:flex-1 rounded-full bg-linear-120 from-white to-slate-100 transition-colors hover:bg-yellow-100 duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 shadow-xl shadow-white/10";
 
 const platformLabelClass =
-    "flex items-center justify-center gap-1 text-xs font-semibold tracking-wider text-yellow-50/90 group-hover:text-yellow-100 whitespace-nowrap relative w-full";
+    "flex items-center justify-center gap-1 text-sm max-mobile:text-[11px] font-semibold text-black/75 group-hover:text-black whitespace-nowrap relative w-full uppercase tracking-wide";
 
 const platformArrowClass =
-    "transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none absolute right-5";
+    "transition-[transform,opacity] group-hover:translate-x-0.5 opacity-30 group-hover:opacity-100 group-hover:-translate-y-0.5 motion-reduce:transform-none absolute right-8 max-mobile:right-6 duration-500";
 
-const platformLogoSlotClass = "flex h-7 items-center justify-center";
+const platformLogoSlotClass = "flex h-6 items-center justify-center";
 
 export default function Countdown() {
     const t = useT();
@@ -175,9 +173,9 @@ export default function Countdown() {
                         className={`${finishedBgClass} absolute inset-0 scale-105 bg-linear-90 from-black-15 pointer-events-none`}
                     />
                     <div aria-hidden="true" className={overlayClass} />
-                    <GradientBorder />
+                    <Gradient />
 
-                    <div className="space-y-6 w-full relative">
+                    <div className="space-y-8 w-full relative">
                         <h2 className={`${titleClass} ${finishedTitleClass}`}>
                             {t("index.countdown.finishedTitle")}
                         </h2>
@@ -207,7 +205,7 @@ export default function Countdown() {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         aria-label={`${t("index.countdown.getOn")} ${name}`}
-                                        className={platformLinkClass}
+                                        className={`${platformLinkClass}`}
                                     >
                                         <span
                                             aria-hidden="true"
@@ -224,7 +222,7 @@ export default function Countdown() {
                                         <span className={platformLogoSlotClass}>
                                             <Icon
                                                 aria-hidden="true"
-                                                className={`shrink-0 ${iconClass}`}
+                                                className={`shrink-0 fill-slate-900/75 transition-colors duration-500 group-hover:fill-slate-900 ${iconClass}`}
                                             />
                                         </span>
                                     </motion.a>
@@ -251,7 +249,7 @@ export default function Countdown() {
                     className={`${sectionBaseClass} ${countingBgClass}`}
                 >
                     <div aria-hidden="true" className={overlayClass} />
-                    <GradientBorder />
+                    <Gradient />
 
                     <div className="space-y-6 w-full relative">
                         <h2
