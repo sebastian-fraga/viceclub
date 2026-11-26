@@ -1468,20 +1468,43 @@ export default {
                 items: {
                     1: {
                         name: "Language",
+                        notifications: {
+                            changed: "The page language is now {{value}}.",
+                        },
                     },
                     2: {
                         name: "Sounds",
                         description:
                             "Interface sounds for each game when changing sections",
+                        notifications: {
+                            active: "You will now hear each game's interface sounds when switching sections.",
+                            inactive:
+                                "Interface sounds will no longer play when switching sections.",
+                        },
                     },
                     3: {
                         name: "Custom cursors",
+                        notifications: {
+                            active: "Each section will have its own custom cursor.",
+                            inactive:
+                                "The system's default cursor will be used.",
+                        },
                     },
                     4: {
                         name: "Cursor glow",
+                        notifications: {
+                            active: "A purple glow will follow the cursor as it moves.",
+                            inactive:
+                                "The purple glow will no longer follow the cursor.",
+                        },
                     },
                     5: {
                         name: "Reduced motion",
+                        notifications: {
+                            active: "Interface movements and visual effects will be more subtle.",
+                            inactive:
+                                "Interface movements and visual effects will play normally.",
+                        },
                     },
                     6: {
                         name: "Export data",
@@ -1499,9 +1522,18 @@ export default {
                         name: "Preferred platform",
                         description:
                             "Used to automatically select content in various sections of the website",
+                        notifications: {
+                            default: "The default setting will be used.",
+                            changed:
+                                "{{value}} will be your default platform when selecting content.",
+                        },
                     },
                     2: {
                         name: "Preferred console",
+                        notifications: {
+                            changed:
+                                "{{value}} will be your default console when selecting content.",
+                        },
                     },
                 },
             },
@@ -1509,16 +1541,28 @@ export default {
                 items: {
                     1: {
                         name: "Time zone",
+                        notifications: {
+                            changed:
+                                "Timeline dates and times will be displayed in the {{value}} time zone.",
+                        },
                     },
                     2: {
                         name: "Date format",
                         option1: "Day/Month/Year",
                         option2: "Month/Day/Year",
+                        notifications: {
+                            changed:
+                                "Dates will now be displayed in {{value}} format.",
+                        },
                     },
                     3: {
                         name: "Time format",
                         option1: "24-hour",
                         option2: "12-hour",
+                        notifications: {
+                            changed:
+                                "Times will now be displayed in {{value}} format.",
+                        },
                     },
                 },
             },
@@ -1535,6 +1579,16 @@ export default {
                 "You will reset the progress of the selected games. This action cannot be undone.",
             summary_one: "Progress for {{count}} game will be deleted.",
             summary_other: "Progress for {{count}} games will be deleted.",
+            notifications: {
+                checklist: {
+                    singular: "The 100% checklist progress has been reset.",
+                    plural: "The 100% checklists progress has been reset.",
+                },
+                map: {
+                    singular: "The map progress has been reset.",
+                    plural: "The maps progress has been reset.",
+                },
+            },
         },
     },
     footer: {

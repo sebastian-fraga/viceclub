@@ -1470,20 +1470,43 @@ export default {
                 items: {
                     1: {
                         name: "Idioma",
+                        notifications: {
+                            changed: "O idioma da página agora é {{value}}.",
+                        },
                     },
                     2: {
                         name: "Sons",
                         description:
                             "Sons da interface de cada jogo ao mudar de seção",
+                        notifications: {
+                            active: "Agora você ouvirá os sons da interface de cada jogo ao mudar de seção.",
+                            inactive:
+                                "Os sons da interface não serão mais reproduzidos ao mudar de seção.",
+                        },
                     },
                     3: {
                         name: "Cursores personalizados",
+                        notifications: {
+                            active: "Cada seção terá seu próprio cursor personalizado.",
+                            inactive:
+                                "O cursor padrão do sistema será utilizado.",
+                        },
                     },
                     4: {
                         name: "Brilho do cursor",
+                        notifications: {
+                            active: "Um brilho violeta acompanhará o movimento do cursor.",
+                            inactive:
+                                "O brilho violeta não acompanhará mais o cursor.",
+                        },
                     },
                     5: {
                         name: "Animações reduzidas",
+                        notifications: {
+                            active: "Os movimentos e efeitos visuais da interface serão mais discretos.",
+                            inactive:
+                                "Os movimentos e efeitos visuais da interface serão reproduzidos normalmente.",
+                        },
                     },
                     6: {
                         name: "Exportar dados",
@@ -1501,9 +1524,18 @@ export default {
                         name: "Plataforma preferida",
                         description:
                             "Usada para selecionar conteúdo automaticamente em várias seções do site",
+                        notifications: {
+                            default: "A configuração padrão será utilizada.",
+                            changed:
+                                "{{value}} será sua plataforma padrão ao selecionar conteúdo.",
+                        },
                     },
                     2: {
                         name: "Console preferido",
+                        notifications: {
+                            changed:
+                                "{{value}} será seu console padrão ao selecionar conteúdo.",
+                        },
                     },
                 },
             },
@@ -1511,16 +1543,28 @@ export default {
                 items: {
                     1: {
                         name: "Fuso horário",
+                        notifications: {
+                            changed:
+                                "As datas e horários da linha do tempo serão exibidos no fuso horário {{value}}.",
+                        },
                     },
                     2: {
                         name: "Formato de data",
                         option1: "Dia/Mês/Ano",
                         option2: "Mês/Dia/Ano",
+                        notifications: {
+                            changed:
+                                "As datas agora serão exibidas no formato {{value}}.",
+                        },
                     },
                     3: {
                         name: "Formato de hora",
                         option1: "24 horas",
                         option2: "12 horas",
+                        notifications: {
+                            changed:
+                                "Os horários agora serão exibidos no formato {{value}}.",
+                        },
                     },
                 },
             },
@@ -1537,6 +1581,16 @@ export default {
                 "O progresso dos jogos selecionados será redefinido. Esta ação não pode ser desfeita.",
             summary_one: "O progresso de {{count}} jogo será apagado.",
             summary_other: "O progresso de {{count}} jogos será apagado.",
+            notifications: {
+                checklist: {
+                    singular: "O progresso da lista de 100% foi redefinido.",
+                    plural: "O progresso das listas de 100% foi redefinido.",
+                },
+                map: {
+                    singular: "O progresso do mapa foi redefinido.",
+                    plural: "O progresso dos mapas foi redefinido.",
+                },
+            },
         },
     },
     footer: {

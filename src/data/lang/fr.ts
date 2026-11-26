@@ -1470,20 +1470,42 @@ export default {
                 items: {
                     1: {
                         name: "Langue",
+                        notifications: {
+                            changed:
+                                "La langue de la page est désormais {{value}}.",
+                        },
                     },
                     2: {
                         name: "Sons",
                         description:
                             "Sons de l'interface de chaque jeu lors du changement de section",
+                        notifications: {
+                            active: "Vous entendrez désormais les sons de l'interface de chaque jeu lorsque vous changerez de section.",
+                            inactive:
+                                "Les sons de l'interface ne seront plus diffusés lorsque vous changerez de section.",
+                        },
                     },
                     3: {
                         name: "Curseurs personnalisés",
+                        notifications: {
+                            active: "Chaque section aura son propre curseur personnalisé.",
+                            inactive:
+                                "Le curseur par défaut du système sera utilisé.",
+                        },
                     },
                     4: {
                         name: "Halo du curseur",
+                        notifications: {
+                            active: "Une lueur violette accompagnera les mouvements du curseur.",
+                            inactive:
+                                "La lueur violette n'accompagnera plus le curseur.",
+                        },
                     },
                     5: {
                         name: "Réduire les animations",
+                        active: "Les mouvements et les effets visuels de l'interface seront plus subtils.",
+                        inactive:
+                            "Les mouvements et les effets visuels de l'interface seront affichés normalement.",
                     },
                     6: {
                         name: "Exporter les données",
@@ -1501,9 +1523,18 @@ export default {
                         name: "Plateforme préférée",
                         description:
                             "Utilisée pour sélectionner automatiquement du contenu dans plusieurs sections du site",
+                        notifications: {
+                            default: "Le paramètre par défaut sera utilisé.",
+                            changed:
+                                "{{value}} sera votre plateforme par défaut lors de la sélection du contenu.",
+                        },
                     },
                     2: {
                         name: "Console préférée",
+                        notifications: {
+                            changed:
+                                "{{value}} sera votre console par défaut lors de la sélection du contenu.",
+                        },
                     },
                 },
             },
@@ -1511,16 +1542,28 @@ export default {
                 items: {
                     1: {
                         name: "Fuseau horaire",
+                        notifications: {
+                            changed:
+                                "Les dates et heures de la chronologie seront affichées selon le fuseau horaire {{value}}.",
+                        },
                     },
                     2: {
                         name: "Format de date",
                         option1: "Jour/Mois/Année",
                         option2: "Mois/Jour/Année",
+                        notifications: {
+                            changed:
+                                "Les dates seront désormais affichées au format {{value}}.",
+                        },
                     },
                     3: {
                         name: "Format de l'heure",
                         option1: "24 heures",
                         option2: "12 heures",
+                        notifications: {
+                            changed:
+                                "Les heures seront désormais affichées au format {{value}}.",
+                        },
                     },
                 },
             },
@@ -1537,6 +1580,17 @@ export default {
                 "La progression des jeux sélectionnés sera réinitialisée. Cette action est irréversible.",
             summary_one: "La progression de {{count}} jeu sera supprimée.",
             summary_other: "La progression de {{count}} jeux sera supprimée.",
+            notifications: {
+                checklist: {
+                    singular:
+                        "La progression de la liste des 100 % a été réinitialisée.",
+                    plural: "La progression des listes des 100 % a été réinitialisée.",
+                },
+                map: {
+                    singular: "La progression de la carte a été réinitialisée.",
+                    plural: "La progression des cartes a été réinitialisée.",
+                },
+            },
         },
     },
     footer: {

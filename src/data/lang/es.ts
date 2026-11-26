@@ -1470,20 +1470,44 @@ export default {
                 items: {
                     1: {
                         name: "Idioma",
+                        notifications: {
+                            changed:
+                                "El idioma de la página ahora es el {{value}}.",
+                        },
                     },
                     2: {
                         name: "Sonidos",
                         description:
                             "Sonidos de la interfaz de cada juego al cambiar de sección",
+                        notifications: {
+                            active: "Ahora escucharás los sonidos de cada juego al cambiar de sección.",
+                            inactive:
+                                "Los sonidos de la interfaz ya no se reproducirán al cambiar de sección.",
+                        },
                     },
                     3: {
                         name: "Cursores personalizados",
+                        notifications: {
+                            active: "Cada sección tendrá su propio cursor personalizado.",
+                            inactive:
+                                "Se utilizará el cursor predeterminado del sistema.",
+                        },
                     },
                     4: {
                         name: "Brillo del cursor",
+                        notifications: {
+                            active: "Un resplandor violeta acompañará el movimiento del cursor.",
+                            inactive:
+                                "El resplandor violeta dejará de acompañar al cursor.",
+                        },
                     },
                     5: {
                         name: "Animaciones reducidas",
+                        notifications: {
+                            active: "Los movimientos y efectos visuales de la interfaz serán más discretos.",
+                            inactive:
+                                "Los movimientos y efectos visuales se reproducirán con normalidad.",
+                        },
                     },
                     6: {
                         name: "Exportar datos",
@@ -1501,9 +1525,19 @@ export default {
                         name: "Plataforma preferida",
                         description:
                             "Se usará para seleccionar contenido automáticamente en varias secciones de la página",
+                        notifications: {
+                            default:
+                                "Se utilizará la configuración predeterminada.",
+                            changed:
+                                "{{value}} será tu plataforma predeterminada a la hora de seleccionar contenido.",
+                        },
                     },
                     2: {
                         name: "Consola preferida",
+                        notifications: {
+                            changed:
+                                "{{value}} será tu consola predeterminada a la hora de seleccionar contenido.",
+                        },
                     },
                 },
             },
@@ -1511,16 +1545,28 @@ export default {
                 items: {
                     1: {
                         name: "Zona horaria",
+                        notifications: {
+                            changed:
+                                "Las fechas y horarios de la línea de tiempo se mostrarán con la zona horaria {{value}}.",
+                        },
                     },
                     2: {
                         name: "Formato de fecha",
                         option1: "Día/Mes/Año",
                         option2: "Mes/Día/Año",
+                        notifications: {
+                            changed:
+                                "Las fechas ahora se mostrarán en formato de {{value}}.",
+                        },
                     },
                     3: {
                         name: "Formato de hora",
                         option1: "24 horas",
                         option2: "12 horas",
+                        notifications: {
+                            changed:
+                                "Las horas ahora se mostrarán en formato de {{value}}.",
+                        },
                     },
                 },
             },
@@ -1537,6 +1583,17 @@ export default {
                 "Reiniciarás el progreso de los juegos seleccionados. Esta acción es irreversible.",
             summary_one: "Se borrará el progreso de {{count}} juego.",
             summary_other: "Se borrará el progreso de {{count}} juegos.",
+            notifications: {
+                checklist: {
+                    singular:
+                        "El progreso de la lista del 100% se ha reiniciado.",
+                    plural: "El progreso de las listas del 100% se ha reiniciado.",
+                },
+                map: {
+                    singular: "El progreso del mapa se ha reiniciado.",
+                    plural: "El progreso de los mapas se ha reiniciado.",
+                },
+            },
         },
     },
     footer: {
