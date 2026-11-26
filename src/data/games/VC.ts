@@ -144,6 +144,7 @@ export const GTAVC: Game = {
             "home.vc.paragraphs.1",
             "home.vc.paragraphs.2",
             "home.vc.paragraphs.3",
+            "home.vc.paragraphs.4",
         ],
     },
     technicalSheet: {

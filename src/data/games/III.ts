@@ -140,6 +140,7 @@ export const GTAIII: Game = {
             "home.iii.paragraphs.1",
             "home.iii.paragraphs.2",
             "home.iii.paragraphs.3",
+            "home.iii.paragraphs.4",
         ],
     },
     technicalSheet: {

@@ -42,7 +42,11 @@ export const GTAVCS: Game = {
     ],
     purchase: [],
     description: {
-        paragraphs: ["home.vcs.paragraphs.1", "home.vcs.paragraphs.2"],
+        paragraphs: [
+            "home.vcs.paragraphs.1",
+            "home.vcs.paragraphs.2",
+            "home.vcs.paragraphs.3",
+        ],
     },
     technicalSheet: {
         title: "GTA VCS",

@@ -144,6 +144,7 @@ export const GTASA: Game = {
             "home.sa.paragraphs.1",
             "home.sa.paragraphs.2",
             "home.sa.paragraphs.3",
+            "home.sa.paragraphs.4",
         ],
     },
     technicalSheet: {
