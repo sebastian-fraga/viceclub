@@ -1,9 +1,9 @@
 import type { Character } from "@/components/home/CharacterCard";
 import CharacterGrid from "@/components/home/CharacterGrid";
 import ExploreSections from "@/components/home/ExploreSections";
-import FichaTecnica from "@/components/home/FichaTecnica";
 import GameHero from "@/components/home/GameHero";
 import HomeParagraphs from "@/components/home/HomeParagraphs";
+import TechnicalSheet from "@/components/home/technical-sheet/TechnicalSheet";
 import { themeToCssVars } from "@/lib/theme";
 import type { Game } from "@/types/game";
 import { useState } from "react";
@@ -45,7 +45,7 @@ function GamePage({ game, charactersData }: Props) {
 
             <div className="grid sm:grid-cols-2 max-mobile:grid-cols-1 w-full gap-0 max-mobile:gap-22">
                 <div className="flex justify-start">
-                    <FichaTecnica
+                    <TechnicalSheet
                         variantId={variantId}
                         developers={activeTechnicalSheet.developers}
                         publisher={activeTechnicalSheet.publisher}
