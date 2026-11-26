@@ -40,6 +40,13 @@ function Sidebar({ currentPath: initialPath }: SidebarProps) {
     const isMobile = useIsMobile();
     const [currentPath, setCurrentPath] = useState(initialPath);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const handleCloseSettings = () => {
+        setSettingsOpen(false);
+
+        if (isMobile) {
+            setMobileOpen(false);
+        }
+    };
 
     useEffect(() => {
         function handleNavigation() {
@@ -337,10 +344,7 @@ function Sidebar({ currentPath: initialPath }: SidebarProps) {
                 </nav>
             </div>
 
-            <SettingsModal
-                open={settingsOpen}
-                onClose={() => setSettingsOpen(false)}
-            />
+            <SettingsModal open={settingsOpen} onClose={handleCloseSettings} />
         </motion.aside>
     );
 }
