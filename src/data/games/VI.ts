@@ -87,8 +87,13 @@ export const GTAVI: Game = {
         title: "GTA VI",
         developers: ["Rockstar Games"],
         publisher: "Rockstar Games",
-        producer: "?",
-        writers: ["?"],
+        producer: "Rob Nelson",
+        writers: [
+            "Rupert Humphries",
+            "Alexa D'Agostino",
+            "Elizabeth Gauvey-Kern",
+            "Michael Wiafe",
+        ],
         platforms: ["PlayStation 5", "Xbox Series X/S"],
         dates: [
             {
@@ -101,6 +106,7 @@ export const GTAVI: Game = {
             },
         ],
         engines: ["RAGE"],
+        sales: "home.vi.technicalSheet.sales",
     },
     platforms: ["ps5", "xboxSeries"],
     originalPlatforms: [],
