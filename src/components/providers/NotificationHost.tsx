@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
@@ -15,6 +15,11 @@ import "./NotificationHost.css";
 export default function NotificationHost() {
     const { t } = useTranslation();
     const items = useNotifications();
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     useEffect(() => {
         const showPending = () => {
@@ -39,7 +44,7 @@ export default function NotificationHost() {
             document.removeEventListener("astro:page-load", showPending);
     }, [t]);
 
-    if (typeof document === "undefined") return null;
+    if (!mounted) return null;
 
     return createPortal(
         <div
