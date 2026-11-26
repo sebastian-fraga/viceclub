@@ -13,10 +13,10 @@ export function ProgressBar({ progress }: ProgressBarProps) {
     return (
         <div className="mb-2 flex flex-col gap-2 max-mobile:mb-3">
             <div className="flex items-center justify-between">
-                <span className="font-body-condensed text-base text-white/80">
+                <span className="font-body tracking-wide text-sm text-white/90">
                     {t("checklist.progress")}
                 </span>
-                <span className="self-end text-xs font-bold text-white/80 tabular-nums ">
+                <span className="self-end text-xs tracking-wider font-bold text-white/80 tabular-nums ">
                     {pct}%
                 </span>
             </div>
