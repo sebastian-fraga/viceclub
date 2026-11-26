@@ -12,7 +12,7 @@ interface NotifyOptions {
 }
 
 const DEFAULT_DURATION = 3500;
-const MAX_VISIBLE = 3;
+const MAX_VISIBLE = 1;
 const EMPTY: NotificationItem[] = [];
 
 let items: NotificationItem[] = [];
