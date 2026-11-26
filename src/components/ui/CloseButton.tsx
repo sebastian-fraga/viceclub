@@ -12,7 +12,7 @@ interface CloseButtonProps {
 }
 
 const BUTTON_SIZE = {
-    md: "size-9 max-mobile:size-10",
+    md: "size-8 max-mobile:size-10",
     lg: "size-12",
     xl: "size-16 max-mobile:size-11",
 } as const;
@@ -23,8 +23,8 @@ const ICON_SIZE = {
 } as const;
 
 const VARIANT_COLORS = {
-    neutral: "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white",
-    theme: "bg-(--button-bg) text-violet-300 hover:bg-[#252644]",
+    neutral: "bg-white/10 text-white/70 hover:bg-white/20 hover:text-white backdrop-blur-xs",
+    theme: "bg-(--button-bg) text-violet-300 hover:bg-[#252644] !rounded-full",
 } as const;
 
 export default function CloseButton({
@@ -42,7 +42,7 @@ export default function CloseButton({
             type="button"
             onClick={onClick}
             aria-label={t(ariaLabelKey ?? "common.accessibility.close")}
-            className={`grid shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${VARIANT_COLORS[variant]} ${BUTTON_SIZE[size]} ${className ?? ""}`}
+            className={`grid shrink-0 cursor-pointer place-items-center rounded-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${VARIANT_COLORS[variant]} ${BUTTON_SIZE[size]} ${className ?? ""}`}
         >
             {isXl ? (
                 <IconX stroke={2} className="size-6 max-mobile:size-4" />
