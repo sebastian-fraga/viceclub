@@ -19,16 +19,16 @@ export function GameSelector({ selected, onChange }: GameSelectorProps) {
     const t = useT();
 
     return (
-        <div className="grid h-full grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-black/20 p-2">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-1 mt-2 max-mobile:grid-cols-1">
             {gamesList.map((game) => {
                 const isChecked = selected.includes(game.id);
 
                 return (
                     <label
                         key={game.id}
-                        className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors select-none max-mobile:gap-2 max-mobile:px-2 max-mobile:py-1.5 ${
+                        className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-5 text-sm transition-colors select-none max-mobile:gap-2 max-mobile:px-2 max-mobile:py-1.5 ${
                             isChecked
-                                ? "bg-white/10 text-white"
+                                ? "bg-red-500/10 text-white"
                                 : "text-white/70 hover:bg-white/5"
                         }`}
                     >
@@ -39,7 +39,7 @@ export function GameSelector({ selected, onChange }: GameSelectorProps) {
                             onChange={() => toggleGame(game.id)}
                         />
 
-                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-white/25 bg-white/5 transition-colors peer-checked:border-none peer-checked:bg-indigo-500 max-mobile:h-3.5 max-mobile:w-3.5">
+                        <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded border border-white/25 bg-white/5 transition-colors peer-checked:border-none peer-checked:bg-red-500/80 peer-focus-visible:ring-2 peer-focus-visible:ring-red-300/60 max-mobile:h-3.5 max-mobile:w-3.5">
                             {isChecked && (
                                 <svg
                                     viewBox="0 0 24 24"
