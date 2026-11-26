@@ -1535,6 +1535,8 @@ export default {
             name: "Reiniciar progreso",
             description:
                 "Reiniciarás el progreso de los juegos seleccionados. Esta acción es irreversible.",
+            summary_one: "Se borrará el progreso de {{count}} juego.",
+            summary_other: "Se borrará el progreso de {{count}} juegos.",
         },
     },
     footer: {

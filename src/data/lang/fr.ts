@@ -1535,6 +1535,8 @@ export default {
             name: "Réinitialiser la progression",
             description:
                 "La progression des jeux sélectionnés sera réinitialisée. Cette action est irréversible.",
+            summary_one: "La progression de {{count}} jeu sera supprimée.",
+            summary_other: "La progression de {{count}} jeux sera supprimée.",
         },
     },
     footer: {

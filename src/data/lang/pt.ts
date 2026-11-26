@@ -1535,6 +1535,8 @@ export default {
             name: "Redefinir progresso",
             description:
                 "O progresso dos jogos selecionados será redefinido. Esta ação não pode ser desfeita.",
+            summary_one: "O progresso de {{count}} jogo será apagado.",
+            summary_other: "O progresso de {{count}} jogos será apagado.",
         },
     },
     footer: {

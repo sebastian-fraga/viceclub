@@ -1533,6 +1533,8 @@ export default {
             name: "Reset progress",
             description:
                 "You will reset the progress of the selected games. This action cannot be undone.",
+            summary_one: "Progress for {{count}} game will be deleted.",
+            summary_other: "Progress for {{count}} games will be deleted.",
         },
     },
     footer: {
