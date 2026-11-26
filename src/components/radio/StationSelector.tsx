@@ -132,7 +132,7 @@ export function StationSelector({
                                         />
                                     </div>
                                 </div>
-                                <span className="absolute bottom-3 left-1/2 text-yellow-50 -translate-x-1/2 text-xs truncate max-w-[90%] text-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 max-mobile:opacity-100 max-mobile:translate-y-0 transition-all duration-200">
+                                <span className="absolute bottom-3 left-1/2 text-white font-bold tracking-wide uppercase -translate-x-1/2 text-xs truncate max-w-[90%] text-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 max-mobile:opacity-100 max-mobile:translate-y-0 transition-all duration-200">
                                     {stationName}
                                 </span>
                             </motion.button>
