@@ -1,0 +1,37 @@
+@property --gb-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes gb-spin {
+    from {
+        --gb-angle: 0deg;
+    }
+
+    to {
+        --gb-angle: 360deg;
+    }
+}
+
+.gb-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--gb-radius, 1rem);
+    opacity: var(--gb-opacity, 0.7);
+    background: conic-gradient(from var(--gb-angle) at 50% 50%,
+            #00a9ff44,
+            #ff23b544,
+            #ffa33944,
+            #ff23b544,
+            #00a9ff44);
+    filter: blur(var(--gb-blur, 40px));
+    transform: scale(1.3);
+    animation: gb-spin var(--gb-duration, 8s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gb-ring {
+        animation: none;
+    }
+}

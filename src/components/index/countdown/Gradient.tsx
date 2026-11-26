@@ -1,6 +1,6 @@
-import "./GradientBorder.css";
+import "./Gradient.css";
 
-export default function GradientBorder() {
+export default function Gradient() {
     return (
         <div
             aria-hidden="true"
