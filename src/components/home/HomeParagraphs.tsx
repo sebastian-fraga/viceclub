@@ -9,7 +9,7 @@ export default function HomeParagraphs({ paragraphs }: Props) {
     const t = useT();
 
     return (
-        <div className="my-12 flex flex-col gap-6 max-mobile:pr-0">
+        <div className="my-12 flex flex-col gap-6 max-mobile:gap-9 max-mobile:pr-0">
             {paragraphs.map((paragraph) => (
                 <p
                     key={paragraph}
