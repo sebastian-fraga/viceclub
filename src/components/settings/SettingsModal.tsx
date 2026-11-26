@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 
 import { ResetProgressContent } from "@/components/settings/ResetProgressContent";
 import SettingsNav from "@/components/settings/SettingsNav";
 import SettingsSections from "@/components/settings/SettingsSections";
 import { useSettingsModal } from "@/components/settings/hooks/useSettingsModal";
+
 import CloseButton from "@/components/ui/CloseButton";
 
 import { IconChevronLeft } from "@tabler/icons-react";
@@ -16,7 +18,9 @@ import useSettings from "@/hooks/useSettings";
 
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useScrollLock } from "@/hooks/useScrollLock";
+import { notify } from "@/utils/localNotification";
 
+import useSettingsNotifications from "@/components/settings/hooks/useSettingsNotifications";
 import "./settings.css";
 
 interface Props {
@@ -57,19 +61,22 @@ export default function SettingsModal({ open, onClose }: Props) {
         visibleSections.find((section) => section.id === activeSectionId) ??
         visibleSections[0];
 
-    const handleSetSetting: typeof setSetting = (...args) => {
-        const [key, value] = args;
-
-        if (key === "language") {
-            if (value === settings.language) return;
-
-            setSetting(...args);
+    const { handleSetSetting } = useSettingsNotifications({
+        settings,
+        setSetting,
+        onLanguageChange: () => {
             setIsChangingLanguage(true);
             handleClose();
-            return;
-        }
+        },
+    });
 
-        setSetting(...args);
+    const handleResetSuccess = (count: number) => {
+        const key = `settings.resetProgress.notifications.${resetTarget}.${
+            count === 1 ? "singular" : "plural"
+        }`;
+
+        notify(t(key));
+        handleClose();
     };
 
     useScrollLock(open || isChangingLanguage, { touchAction: true });
@@ -215,7 +222,9 @@ export default function SettingsModal({ open, onClose }: Props) {
                                                                 "main",
                                                             )
                                                         }
-                                                        onSuccess={handleClose}
+                                                        onSuccess={
+                                                            handleResetSuccess
+                                                        }
                                                     />
                                                 </div>
                                             </div>
