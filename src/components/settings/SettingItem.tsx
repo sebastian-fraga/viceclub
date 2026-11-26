@@ -123,10 +123,16 @@ export default function SettingItem({
         "flex items-center justify-between w-full gap-3 px-4 py-3.5 max-mobile:px-3 rounded-md";
 
     const itemStyles = `${itemBase} ${
-        setting.destructive ? "bg-red-500/5 text-red-200" : "bg-slate-500/5"
+        setting.destructive ? "bg-red-500/5 text-red-200" : "bg-white/4"
     } ${mobileGrid}`;
 
-    const iconStyles = setting.destructive ? "text-red-400" : "text-yellow-200";
+    const iconStyles = setting.destructive
+        ? "text-red-400"
+        : "text-(--toggle-bg)";
+
+    const iconBoxStyles = setting.destructive
+        ? "bg-red-500/10"
+        : "bg-pink-400/10";
 
     // Success messages aren't currently implemented, but these styles are kept for future use
     const descriptionStyles =
@@ -139,13 +145,14 @@ export default function SettingItem({
     return (
         <div className={itemStyles}>
             <div
-                className={`flex items-center gap-3 min-w-0 flex-1 ${mobileContents}`}
+                className={`flex items-center gap-4 min-w-0 flex-1 ${mobileContents}`}
             >
                 {Icon && (
-                    <Icon
-                        size={20}
-                        className={`${iconStyles} shrink-0 ${placeIcon}`}
-                    />
+                    <div
+                        className={`p-2 rounded-md shrink-0 ${iconBoxStyles} ${placeIcon}`}
+                    >
+                        <Icon size={18} className={iconStyles} />
+                    </div>
                 )}
 
                 <div
