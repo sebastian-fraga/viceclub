@@ -134,9 +134,10 @@ export default {
                 6: "Bande-annonce Édition Définitive (Trilogie)",
             },
             paragraphs: {
-                1: "Grand Theft Auto III est un jeu vidéo d'action en monde ouvert développé par DMA Design (aujourd'hui Rockstar North) et distribué par Rockstar Games, sorti le 23 octobre 2001. C'est le premier Grand Theft Auto avec une vue à la troisième personne et en 3D, marquant un tournant pour la saga.",
-                2: "Le jeu se déroule à Liberty City, une ville fictive parodiant New York. Il compte 3 îles principales : Portland, Staunton Island et Shoreside Vale, qui se débloquent au fur et à mesure de la progression dans l'histoire.",
-                3: "Le joueur incarne Claude, un homme arrêté pour un braquage à la Liberty City Bank, où il a été trahi et abattu par sa partenaire de l'époque, Catalina, sur les lieux du crime. Claude devra accomplir des missions pour des contacts de la famille mafieuse Leone, en gravissant les échelons parmi différents gangs et organisations. L'histoire compte un total de 50 missions.",
+                1: "<b>Grand Theft Auto III</b> est un jeu vidéo d'action-aventure en monde ouvert développé par DMA Design et édité par Rockstar Games, sorti le <b>23 octobre 2001</b> sur PlayStation 2, avec des versions ultérieures pour Windows et Xbox. C'est le <b>premier titre en 3D de la série</b>.",
+                2: "L'histoire se déroule à <b>Liberty City</b>, parodie de New York, une ville composée de trois îles <i>(Portland, Staunton Island et Shoreside Vale)</i> qui se débloquent au fil de l'intrigue. Le joueur incarne <b>Claude</b>, un criminel trahi par sa partenaire, Catalina, et qui gravit les échelons après avoir travaillé pour la famille Leone et d'autres organisations de la ville.",
+                3: "Sa principale innovation a été de transposer la formule de la série dans un <b>monde en trois dimensions à la troisième personne</b>, avec une liberté totale pour parcourir la ville à pied ou en véhicule. Ce fut le jeu le plus vendu de 2001, avec plus de <b>14,5 millions d'exemplaires</b>.",
+                4: "Il existe aussi une version remasterisée, la <b>Definitive Edition</b>, qui intègre des roues de sélection des armes et de la radio modernes, de meilleurs contrôles de tir et de nouveaux graphismes. Elle a été développée par Grove Street Games, et la trilogie a reçu de nombreuses critiques pour ses problèmes techniques et pour les changements visuels par rapport aux versions originales.",
             },
             technicalSheet: {
                 dates: {
@@ -154,7 +155,7 @@ export default {
                     11: "11 novembre 2021",
                     12: "14 décembre 2023",
                 },
-                sales: "14,5M de copies (mars 2008)",
+                sales: "14,5 millions d'exemplaires (mars 2008)",
             },
             characters: {
                 1: {
@@ -210,9 +211,10 @@ export default {
                 7: "Bande-annonce Édition Définitive (Trilogie)",
             },
             paragraphs: {
-                1: "Grand Theft Auto: Vice City est un jeu vidéo d'action en monde ouvert développé par Rockstar North et distribué par Rockstar Games, sorti le 29 octobre 2002.",
-                2: "Le jeu se déroule à Vice City, une ville fictive parodiant Miami, en 1986.",
-                3: "Le joueur incarne Tommy Vercetti, un homme qui vient de sortir de prison après avoir purgé une peine de 15 ans, et qui doit superviser un deal de drogue pour le compte de la famille Forelli. Après que l'affaire tourne mal et que l'argent de Sonny Forelli disparaît, Tommy se lance à la recherche du responsable, travaillant pour plusieurs figures importantes de la pègre de Vice City.",
+                1: "<b>Grand Theft Auto: Vice City</b> est un jeu vidéo d'action-aventure en monde ouvert développé par Rockstar North et édité par Rockstar Games, sorti le <b>29 octobre 2002</b> sur PlayStation 2, avec des versions ultérieures pour Windows et Xbox. C'est le quatrième titre principal de la série.",
+                2: "L'histoire se déroule à <b>Vice City</b>, parodie de Miami située en 1986, dont le design s'inspire de la ville elle-même et d'œuvres comme <i>Scarface</i> (1983) et <i>Miami Vice</i>. Le joueur incarne <b>Tommy Vercetti</b>, un mafieux tout juste sorti de prison qui, après un deal de drogue qui a mal tourné, doit récupérer l'argent perdu et rebâtir son pouvoir.",
+                3: "Cet opus a introduit les motos et les hélicoptères comme nouveaux véhicules dans la série, ainsi qu'une <b>excellente bande originale</b> avec des artistes comme Michael Jackson, Ozzy Osbourne, Lionel Richie, Toto, Blondie et bien d'autres musiciens de l'époque. Ce fut le jeu le plus vendu de 2002, avec plus de <b>17,5 millions d'exemplaires</b>, et son accueil critique l'a placé parmi les grands titres de la PlayStation 2.",
+                4: "Il existe aussi une version remasterisée, la <b>Definitive Edition</b>, qui intègre des roues de sélection des armes et de la radio modernes, de meilleurs contrôles de tir et de nouveaux graphismes. Elle a été développée par Grove Street Games, et la trilogie a reçu de nombreuses critiques pour ses problèmes techniques et pour les changements visuels par rapport aux versions originales.",
             },
             technicalSheet: {
                 dates: {
@@ -231,7 +233,7 @@ export default {
                     12: "11 novembre 2021",
                     13: "14 décembre 2023",
                 },
-                sales: "17,5M de copies (mars 2008)",
+                sales: "17,5 millions d'exemplaires (mars 2008)",
             },
             characters: {
                 1: {
@@ -309,9 +311,10 @@ export default {
                 7: "Bande-annonce Édition Définitive (Trilogie)",
             },
             paragraphs: {
-                1: "Grand Theft Auto: San Andreas est un jeu vidéo d'action en monde ouvert développé par Rockstar North et distribué par Rockstar Games, sorti à l'origine le 26 octobre 2004 sur PlayStation 2.",
-                2: "Le jeu se déroule en 1992, principalement dans une parodie de Los Angeles appelée Los Santos. Là-bas, le protagoniste principal (Carl Johnson) revient en ville pour les funérailles de sa mère assassinée, après avoir vécu 5 ans à Liberty City.",
-                3: "Le jeu se distingue par sa grande densité de lieux et de terrains. Il compte 3 villes principales : Los Santos, San Fierro et Las Venturas, ainsi que d'autres grandes zones réparties sur toute la carte : la campagne avec ses comtés de Whetstone, Flint County et Red County, et le désert de Bone County et Tierra Robada.",
+                1: "<b>Grand Theft Auto: San Andreas</b> est un jeu vidéo d'action-aventure en monde ouvert développé par Rockstar North et édité par Rockstar Games, sorti le <b>26 octobre 2004</b> sur PlayStation 2, puis porté sur Xbox, Windows et appareils mobiles. C'est le <b>cinquième titre principal</b> de la série.",
+                2: "L'histoire se déroule en <b>1992</b> dans l'État de San Andreas, inspiré de la Californie et du Nevada, avec les villes de <b>Los Santos</b>, <b>San Fierro</b> et <b>Las Venturas</b>, ainsi que des zones rurales et désertiques. <b>Carl « CJ » Johnson</b> revient à Los Santos après l'assassinat de sa mère, à la suite de plusieurs années passées à Liberty City, pour reconstruire son gang, les Grove Street Families.",
+                3: "San Andreas a étendu la carte à l'<b>échelle d'un État</b> et a introduit des <b>éléments de jeu de rôle</b> : la physionomie de CJ change selon son alimentation et son exercice, et il peut changer de coupe de cheveux, se faire tatouer et s'habiller. Le jeu a ajouté des guerres de gangs et des missions secondaires comme des cambriolages, divers emplois, activités et défis. C'est le jeu le plus vendu de la PlayStation 2, avec plus de <b>21,5 millions d'exemplaires</b>.",
+                4: "Il existe aussi une version remasterisée, la <b>Definitive Edition</b>, qui intègre des roues de sélection des armes et de la radio modernes, de meilleurs contrôles de tir et de nouveaux graphismes. Elle a été développée par Grove Street Games, et la trilogie a reçu de nombreuses critiques pour ses problèmes techniques et pour les changements visuels par rapport aux versions originales.",
             },
             technicalSheet: {
                 dates: {
@@ -329,7 +332,7 @@ export default {
                     11: "11 novembre 2021",
                     12: "14 décembre 2023",
                 },
-                sales: "21,5M de copies (mars 2008)",
+                sales: "21,5 millions d'exemplaires (mars 2008)",
             },
             characters: {
                 1: {
@@ -423,9 +426,9 @@ export default {
                 5: "Bande-annonce du 10e anniversaire",
             },
             paragraphs: {
-                1: "Grand Theft Auto: Liberty City Stories est un jeu vidéo développé par Rockstar Leeds et distribué par Rockstar Games, sorti à l'origine sur PlayStation Portable le 25 octobre 2005, puis porté sur PlayStation 2 plus tard, le 6 juin 2006.",
-                2: "L'histoire du jeu se déroule en 1998, à Liberty City. On y incarne Toni Cipriani, un criminel membre de la famille mafieuse Leone.",
-                3: "C'est le premier jeu de la saga à proposer un mode multijoueur officiel. Il était disponible sur PlayStation Portable via Ad-Hoc, et comptait 7 modes de jeu différents, allant des courses et des matchs à mort à divers modes par équipes. Il proposait également plus de 40 personnages jouables.",
+                1: "<b>Grand Theft Auto: Liberty City Stories</b> est un jeu vidéo d'action-aventure en monde ouvert développé par Rockstar Leeds et Rockstar North, et édité par Rockstar Games. Sorti sur PlayStation Portable le <b>25 octobre 2005</b> puis porté sur PlayStation 2 en 2006, il fait office de préquelle de la série en 3D.",
+                2: "L'histoire se déroule en 1998 à <b>Liberty City</b> et suit <b>Toni Cipriani</b>, un mafieux de la famille Leone qui revient en ville sur ordre de Don Salvatore Leone. Son ascension l'oppose aux autres familles du crime organisé et sert de préquelle à l'histoire de <i>Grand Theft Auto III</i>.",
+                3: "Liberty City Stories a été le <b>premier Grand Theft Auto en 3D avec un mode multijoueur</b> : sur PSP, il permettait de jouer jusqu'à six joueurs en réseau Ad-Hoc, avec des modes comme des courses, des combats et des parties par équipes. C'est le jeu vidéo le plus vendu de la PlayStation Portable, avec <b>plus de 7 millions d'unités</b>.",
             },
             technicalSheet: {
                 dates: {
@@ -437,7 +440,7 @@ export default {
                     5: "11 février 2016",
                     6: "11 mars 2016",
                 },
-                sales: "11M de copies (mars 2017)",
+                sales: "11 millions d'exemplaires (mars 2017)",
             },
             characters: {
                 1: {
@@ -510,8 +513,9 @@ export default {
                 4: "Bande-annonce officielle PS2",
             },
             paragraphs: {
-                1: "Grand Theft Auto: Vice City Stories est un jeu vidéo d'action en monde ouvert développé par Rockstar Leeds et distribué par Rockstar Games, sorti le 31 octobre 2006 sur PlayStation Portable et le 5 mars 2007 sur PlayStation 2.",
-                2: "Le jeu se déroule deux ans avant les événements de Grand Theft Auto: Vice City, et raconte l'histoire de Victor Vance et sa tentative de bâtir un empire criminel dans toute la ville aux côtés de son frère Lance.",
+                1: "<b>Grand Theft Auto: Vice City Stories</b> est un jeu vidéo d'action-aventure en monde ouvert développé par Rockstar Leeds et Rockstar North, et édité par Rockstar Games. Sorti sur PlayStation Portable en <b>octobre 2006</b> puis porté sur PlayStation 2 en mars 2007, il fait office de préquelle de <i>Grand Theft Auto: Vice City</i>.",
+                2: "L'histoire se déroule en 1984 à <b>Vice City</b>. Le joueur incarne <b>Victor « Vic » Vance</b>, un ancien militaire renvoyé de l'armée qui tente de gagner sa vie en ville après l'arrivée de son frère Lance, afin de payer le traitement de son jeune frère, Pete.",
+                3: "Sa principale nouveauté est le <b>système de construction d'empire</b>, qui développe les guerres de gangs vues dans <i>San Andreas</i> : le joueur peut acquérir des commerces qui génèrent des revenus et débloquer des missions selon le type d'empire qu'il gère. Le jeu a reçu des critiques positives et s'est vendu à <b>plus de 5 millions d'exemplaires</b>, l'un des meilleurs chiffres de la PlayStation Portable.",
             },
             technicalSheet: {
                 dates: {
@@ -521,7 +525,7 @@ export default {
                     3: "5 mars 2007",
                     4: "9 mars 2007",
                 },
-                sales: "6M de copies (mars 2017)",
+                sales: "6 millions d'exemplaires (mars 2017)",
             },
             characters: {
                 1: {
@@ -597,10 +601,10 @@ export default {
                 6: "Bande-annonce officielle PC",
             },
             paragraphs: {
-                1: "Grand Theft Auto IV est un jeu vidéo d'action en monde ouvert développé par Rockstar North et distribué par Rockstar Games, sorti à l'origine le 29 avril 2008 sur PlayStation 3 et Xbox 360.",
-                2: "Le jeu se déroule dans une Liberty City moderne, parodie de New York, et dans l'État d'Alderney (New Jersey).",
-                3: "Le joueur incarne Niko Bellic, un ancien militaire serbe qui arrive dans la ville pour se venger d'une trahison subie pendant la guerre.",
-                4: "De plus, le jeu introduit la mécanique du téléphone : grâce à lui, le joueur peut recevoir des appels de contacts pour débloquer des missions, ou en passer pour réaliser des activités secondaires avec des amis ou des partenaires.",
+                1: "<b>Grand Theft Auto IV</b> est un jeu vidéo d'action-aventure en monde ouvert développé par Rockstar North et édité par Rockstar Games, sorti le <b>29 avril 2008</b> sur PlayStation 3 et Xbox 360, avec une version Windows en décembre de la même année. C'est le <b>sixième titre principal</b> de la série.",
+                2: "L'histoire se déroule à <b>Liberty City</b>, parodie de New York, et dans l'État voisin d'Alderney, inspiré du New Jersey. Le joueur incarne <b>Niko Bellic</b>, un vétéran de guerre d'Europe de l'Est qui arrive en ville pour régler une vieille trahison et fuir son passé.",
+                3: "Sa technologie <b>Euphoria</b> simule des réactions physiques réalistes des personnages et des véhicules. Il ajoute également un nouveau système de couverture, un téléphone pour des missions et des activités avec des contacts, ainsi que la possibilité de naviguer sur des pages web depuis les cybercafés du jeu. Il a été élu Jeu de l'année 2008 aux Spike Video Game Awards, a rapporté <b>310 millions de dollars</b> dès son premier jour et a dépassé les <b>25 millions d'exemplaires</b> vendus.",
+                4: "Il propose un <b>multijoueur en ligne</b> jusqu'à 16 joueurs sur console et 32 sur PC, ainsi que deux extensions ultérieures : <i>The Lost and Damned</i> (février 2009) et <i>The Ballad of Gay Tony</i> (octobre 2009), réunies en 2010 dans la compilation <i>Episodes from Liberty City</i>.",
             },
             technicalSheet: {
                 dates: {
@@ -608,7 +612,7 @@ export default {
                     1: "2 décembre 2008",
                     2: "3 décembre 2008",
                 },
-                sales: "25M de copies (novembre 2012)",
+                sales: "25 millions d'exemplaires (novembre 2012)",
             },
             characters: {
                 1: {
@@ -724,9 +728,9 @@ export default {
                 7: "Bande-annonce 2 : Episodes from Liberty City",
             },
             paragraphs: {
-                1: "Grand Theft Auto: The Lost and Damned est le premier contenu téléchargeable (DLC) de Grand Theft Auto IV, développé par Rockstar North et publié par Rockstar Games, initialement sorti en exclusivité sur Xbox 360 le 17 février 2009, puis sur PlayStation 3 et Microsoft Windows le 13 avril 2010 sous le nom de Grand Theft Auto: Episodes from Liberty City",
-                2: "Dans The Lost and Damned, nous incarnons Johnny Klebitz, vice-président du club de motards The Lost. L'histoire suit les conflits internes qui secouent le gang, qui doit faire face à des guerres de gangs contre ses rivaux, les Angels of Death.",
-                3: "En termes de nouveau contenu, le jeu propose 22 nouvelles missions, 7 nouvelles armes, 25 nouveaux véhicules et diverses activités à effectuer sur la carte, comme des guerres de gangs, des courses de motos et des bras de fer.",
+                1: "<b>Grand Theft Auto: The Lost and Damned</b> est le premier contenu téléchargeable de <i>Grand Theft Auto IV</i>, développé par Rockstar North et édité par Rockstar Games. Il est sorti le <b>17 février 2009</b> en <b>exclusivité sur Xbox 360</b> et est arrivé sur PlayStation 3 et Windows en 2010, au sein de la compilation <i>Episodes from Liberty City</i>.",
+                2: "L'extension suit <b>Johnny Klebitz</b>, vice-président du club de motards <b>The Lost MC</b> à Liberty City, qui doit faire face au retour de son chef, Billy Grey, et au conflit contre le gang rival des Angels of Death. Son histoire se déroule en parallèle de l'intrigue principale de <i>Grand Theft Auto IV</i>.",
+                3: "Parmi ses nouveautés figurent des missions de <b>guerres de gangs</b>, des <b>courses de motos</b>, de nouvelles armes comme le fusil à canon scié et le lance-grenades, et plus de 20 nouveaux véhicules.",
             },
             technicalSheet: {
                 dates: {
@@ -813,9 +817,9 @@ export default {
                 6: "Bande-annonce 2 : Episodes from Liberty City",
             },
             paragraphs: {
-                1: "Grand Theft Auto: The Ballad of Gay Tony est le deuxième contenu téléchargeable (DLC) de Grand Theft Auto IV, développé par Rockstar North et publié par Rockstar Games, initialement sorti en exclusivité sur Xbox 360 le 29 octobre 2009, puis sur PlayStation 3 et Microsoft Windows le 13 avril 2010 sous le nom de Grand Theft Auto: Episodes from Liberty City",
-                2: "Dans The Ballad of Gay Tony, nous incarnons Luis Fernando Lopez, garde du corps et associé de l'entrepreneur de la vie nocturne Anthony \"Gay Tony\" Prince. L'histoire suit les problèmes financiers et criminels de Tony, tandis que Luis tente de maintenir les affaires de son patron à flot malgré les dettes, les gangs et la mafia.",
-                3: "En termes de nouveau contenu, le jeu introduit 26 nouvelles missions, des armes exclusives comme le lance-grenades explosif et le fusil de précision avancé, de nouveaux véhicules et des activités comme les boîtes de nuit, le parachutisme et les combats en cage.",
+                1: "<b>Grand Theft Auto: The Ballad of Gay Tony</b> est le deuxième contenu téléchargeable de <i>Grand Theft Auto IV</i>, développé par Rockstar North et édité par Rockstar Games. Il est sorti le <b>29 octobre 2009</b> en <b>exclusivité sur Xbox 360</b> et est arrivé sur PlayStation 3 et Windows en avril 2010 au sein de <i>Episodes from Liberty City</i>.",
+                2: "L'histoire suit <b>Luis Fernando López</b>, garde du corps et associé de l'homme d'affaires de la nuit <b>Anthony « Gay Tony » Prince</b>, dont les dettes et les addictions menacent ses clubs face à la mafia et aux gangs de la ville. Elle se déroule en parallèle de <i>Grand Theft Auto IV</i> et de <i>The Lost and Damned</i>, et clôt la trilogie d'histoires reliées par les diamants.",
+                3: "Il ajoute un système de score dans les missions, des <b>parachutes</b>, de nouvelles armes et des missions secondaires comme des guerres de la drogue, des triathlons, la gestion des clubs de Tony et le <b>saut BASE</b>. Il a remporté le prix du meilleur contenu téléchargeable aux Spike Video Game Awards 2009.",
             },
             technicalSheet: {
                 dates: {
@@ -899,9 +903,10 @@ export default {
                 13: "Bande-annonce de lancement de la version Expanded & Enhanced",
             },
             paragraphs: {
-                1: 'Grand Theft Auto V est un jeu vidéo d\'action en monde ouvert développé par Rockstar North et distribué par Rockstar Games, sorti à l\'origine sur PlayStation 3 et Xbox 360 le 17 septembre 2013. Il existe aussi des versions pour les consoles de huitième génération (PlayStation 4 et Xbox One) appelée "Enhanced", et pour les consoles de neuvième génération (PlayStation 5 et Xbox Series X/S) appelée "Expanded & Enhanced".',
-                2: "L'histoire se déroule à Los Santos, une parodie de Los Angeles, et dans le comté de Blaine, correspondant au désert californien. Le joueur incarne trois personnages : Michael De Santa, Franklin Clinton et Trevor Philips.",
-                3: "C'est le deuxième jeu vidéo le plus vendu de l'histoire, avec 230 millions de copies vendues à ce jour, dépassé uniquement par Minecraft.",
+                1: "<b>Grand Theft Auto V</b> est un jeu vidéo d'action-aventure en monde ouvert développé par Rockstar North et édité par Rockstar Games, sorti le <b>17 septembre 2013</b> sur PlayStation 3 et Xbox 360, avec des rééditions sur PC et sur les consoles de huitième et neuvième génération. C'est le <b>septième titre principal</b> de la série.",
+                2: "L'histoire se déroule à <b>San Andreas</b>, inspirée du sud de la Californie, avec la ville de <b>Los Santos</b> et le comté de Blaine. Le joueur alterne entre trois protagonistes : <b>Michael De Santa</b>, <b>Franklin Clinton</b> et <b>Trevor Philips</b>, trois criminels réunis par des braquages et contraints de collaborer avec des agents fédéraux corrompus et des organisations criminelles.",
+                3: "Sa principale innovation est le <b>changement dynamique entre les trois protagonistes</b>, pendant comme en dehors des missions. À sa sortie, il a battu plusieurs records Guinness : il est devenu le jeu vidéo le plus vendu en 24 heures, avec plus de <b>11 millions d'exemplaires</b>, et le produit de divertissement ayant généré le plus de revenus en une seule journée, avec plus de <b>800 millions de dollars</b>.",
+                4: "<i>Grand Theft Auto Online</i>, son mode multijoueur en ligne, est sorti le <b>1<sup>er</sup> octobre 2013</b>, deux semaines après le jeu de base, et continue de recevoir des mises à jour régulières avec de nouveaux braquages, activités, courses et événements. Avec plus de 230 millions d'exemplaires vendus, c'est le <b>deuxième jeu vidéo le plus vendu de l'histoire</b>.",
             },
             technicalSheet: {
                 dates: {
@@ -911,7 +916,7 @@ export default {
                     3: "15 mars 2022",
                     4: "4 mars 2025",
                 },
-                sales: "230M de copies (août 2026)",
+                sales: "230 millions d'exemplaires (août 2026)",
             },
             characters: {
                 1: {
@@ -1027,14 +1032,15 @@ export default {
                 7: "Annonce du préchargement",
             },
             paragraphs: {
-                1: "Grand Theft Auto VI est le prochain jeu qui sera lancé par Rockstar Games le 19 novembre 2026. Il s'agit du développement le plus long d'un jeu de la saga, avec plus de 13 ans écoulés depuis son prédécesseur.",
-                2: "Le jeu se déroule dans l'État de Leonida, une parodie de l'État de Floride. Il proposera jusqu'à 6 lieux connus : Vice City (Miami), les Leonida Keys (Florida Keys), Grassrivers (les Everglades), Port Gelhorn, Ambrosia et le mont Kalaga.",
-                3: "Le joueur contrôlera Jason Duval et Lucia Caminos, un couple de criminels qui devra faire face à une conspiration montée contre eux, en comptant l'un sur l'autre pour survivre.",
+                1: "<b>Grand Theft Auto VI</b> est un jeu vidéo d'action-aventure en monde ouvert développé et édité par Rockstar Games, sorti le <b>19 novembre 2026</b> sur PlayStation 5 et Xbox Series X/S. C'est le <b>huitième titre principal</b> de la série. C'est le jeu de la franchise dont le développement a été le plus long, 13 ans s'étant écoulés depuis son prédécesseur.",
+                2: "L'action se déroule dans l'État de <b>Leonida</b>, inspiré de la Floride, qui comprend <b>Vice City</b> (parodie de Miami) et des régions comme les Leonida Keys, les marais de Grassrivers, Port Gellhorn, Ambrosia et le parc national du mont Kalaga. L'histoire suit <b>Jason Duval</b> et <b>Lucía Caminos</b>, un couple de criminels qui cherche à s'assurer une vie meilleure tout en fuyant une conspiration contre eux.",
+                3: "Le joueur peut alterner entre Jason et Lucía, et le jeu intègre des systèmes de réputation criminelle ainsi qu'un haut niveau de détail physique et dynamique chez les protagonistes. Il est devenu le plus gros lancement de l'histoire du divertissement en ventes du premier jour, avec <b>32,5 millions d'exemplaires</b> vendus avant sa sortie et <b>3,79 milliards de dollars</b> générés dès son premier jour, en plus d'une note de <b>99 sur 100 sur Metacritic</b>.",
             },
             technicalSheet: {
                 dates: {
                     0: "19 novembre 2026",
                 },
+                sales: "32,5 millions d'exemplaires (19 novembre 2026)",
             },
             characters: {
                 1: {
