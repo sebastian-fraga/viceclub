@@ -128,10 +128,10 @@ export default function Select({
                 aria-haspopup="listbox"
                 aria-expanded={open}
                 onClick={() => setOpen((prev) => !prev)}
-                className={`group flex items-center justify-center gap-2 px-3.5 py-2 max-mobile:py-2.5 text-xs rounded-full min-w-30 max-mobile:min-w-0 transition-colors ${
+                className={`group flex items-center justify-center gap-2 px-3.5 py-2 max-mobile:py-2.5 text-xs rounded-md min-w-30 max-mobile:min-w-0 transition-colors ${
                     disabled
-                        ? "text-indigo-100/30 bg-(--button-bg)/40 cursor-not-allowed"
-                        : "text-indigo-100 bg-(--button-bg) hover:bg-(--button-bg-hover) cursor-pointer"
+                        ? "text-white/30 bg-white/5 cursor-not-allowed"
+                        : "text-white/80 bg-white/10 hover:bg-white/15 cursor-pointer"
                 }`}
             >
                 {SelectedFlag && (
@@ -146,9 +146,7 @@ export default function Select({
                 <IconChevronDown
                     size={14}
                     className={`text-gray-400 transition-colors duration-200 ${
-                        disabled
-                            ? "text-white/20"
-                            : "group-hover:text-indigo-200"
+                        disabled ? "text-white/20" : "group-hover:text-white/80"
                     } ${open ? "rotate-180" : ""}`}
                 />
             </button>
@@ -203,8 +201,8 @@ export default function Select({
                                                 }}
                                                 className={`flex items-center justify-between w-full px-3 py-3.5 text-xs text-left duration-200 transition-colors cursor-pointer ${
                                                     option.value === value
-                                                        ? "bg-(--button-bg) text-white"
-                                                        : "text-gray-200 hover:bg-(--button-bg-hover)/40 group"
+                                                        ? "bg-pink-400/10 text-pink-100"
+                                                        : "text-gray-200 hover:bg-white/5 group"
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-2">
@@ -218,7 +216,7 @@ export default function Select({
                                                     data-checked={
                                                         option.value === value
                                                     }
-                                                    className="w-4 h-4 shrink-0 rounded-full border-2 border-indigo-300/25 bg-[#1c1c28] relative transition-colors duration-150 data-[checked=true]:border-indigo-300/80 group-hover:border-indigo-300 before:absolute before:inset-1 before:rounded-full before:bg-indigo-300/80 before:scale-0 data-[checked=true]:before:scale-200 before:transition-transform before:duration-150"
+                                                    className="w-4 h-4 shrink-0 rounded-md border-2 border-white/20 bg-[#1c1c28] relative transition-colors duration-150 data-[checked=true]:border-pink-300/80 group-hover:border-white/40 before:absolute before:inset-1 before:rounded-full before:bg-pink-300/80 before:scale-0 data-[checked=true]:before:scale-200 before:transition-transform before:duration-150"
                                                 />
                                             </button>
                                         </li>
