@@ -14,7 +14,7 @@ export type ResetTarget = "checklist" | "map";
 interface ResetProgressContentProps {
     target: ResetTarget;
     onCancel: () => void;
-    onSuccess: () => void;
+    onSuccess: (count: number) => void;
 }
 
 const targetLabelKeys: Record<ResetTarget, string> = {
@@ -39,7 +39,7 @@ export function ResetProgressContent({
             resetMapProgress(selected);
         }
 
-        onSuccess();
+        onSuccess(selected.length);
     };
 
     const allGameIds = gamesList.map((g) => g.id);
