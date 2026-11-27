@@ -356,8 +356,8 @@
                     "clothes": {
                         "es": "el Mono",
                         "en": "the Overalls Outfit",
-                        "fr": "🌴",
-                        "pt": "🌴"
+                        "fr": "l'Overalls Outfit",
+                        "pt": "do Overalls Outfit."
                     },
                     "availableAfter": ["The Portland Chainsaw Masquerade"]
                 }
