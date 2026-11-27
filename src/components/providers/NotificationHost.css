@@ -1,5 +1,5 @@
 body:has(#settings-modal) .notification-host {
-    @media screen and (max-width < 660) {
+    @media screen and (max-width: 660px) {
         top: calc(var(--banner-height) + var(--header-height) - 40px);
     }
 }
