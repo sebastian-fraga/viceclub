@@ -1509,9 +1509,11 @@ export default {
                     },
                     5: {
                         name: "Réduire les animations",
-                        active: "Les mouvements et les effets visuels de l'interface seront plus subtils.",
-                        inactive:
-                            "Les mouvements et les effets visuels de l'interface seront affichés normalement.",
+                        notifications: {
+                            active: "Les mouvements et les effets visuels de l'interface seront plus subtils.",
+                            inactive:
+                                "Les mouvements et les effets visuels de l'interface seront affichés normalement.",
+                        },
                     },
                     6: {
                         name: "Exporter les données",
