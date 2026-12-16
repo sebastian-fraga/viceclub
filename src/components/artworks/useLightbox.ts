@@ -1,7 +1,7 @@
 import type { FlatImageEntry } from "@/components/artworks/types";
 import { useCallback, useMemo, useState } from "react";
 
-export function useLightbox(images: FlatImageEntry[]) {
+export function useLightbox(images: FlatImageEntry[], showAll: boolean) {
     const [currentImages, setCurrentImages] = useState<FlatImageEntry[]>([]);
     const [index, setIndex] = useState<number | null>(null);
 
@@ -16,14 +16,18 @@ export function useLightbox(images: FlatImageEntry[]) {
                 (img) => img.section === image.section,
             );
 
-            const i = sectionImages.findIndex((img) => img.id === image.id);
+            const visibleImages = showAll
+                ? sectionImages
+                : sectionImages.slice(0, 15);
+
+            const i = visibleImages.findIndex((img) => img.id === image.id);
 
             if (i !== -1) {
-                setCurrentImages(sectionImages);
+                setCurrentImages(visibleImages);
                 setIndex(i);
             }
         },
-        [images],
+        [images, showAll],
     );
 
     const close = useCallback(() => {
