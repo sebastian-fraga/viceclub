@@ -1,0 +1,90 @@
+---
+import { getMediaData } from "@/components/artworks/getMediaData";
+import { MediaGallery } from "@/components/artworks/MediaGallery";
+import { slugify } from "@/components/artworks/mediaUtils";
+import type { MediaCategory } from "@/components/artworks/types";
+import type { GameId } from "@/config/games";
+import { LOCALES, LOCALE_TO_LANG, type LocaleSlug } from "@/config/languages";
+import { games } from "@/data/games";
+import { getPageSeo } from "@/data/seo/getSeo";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+    const availableGames = Object.entries(games).filter(([, gameData]) =>
+        getMediaData(gameData.id),
+    );
+
+    return LOCALES.flatMap((locale) =>
+        availableGames.flatMap(([game, gameData]) => {
+            const mediaData = getMediaData(gameData.id);
+
+            if (!mediaData) return [];
+
+            return (["artworks", "screenshots"] as const).flatMap((category) =>
+                Object.keys(mediaData[category]).map((section) => ({
+                    params: {
+                        locale,
+                        game,
+                        category,
+                        section: slugify(section),
+                    },
+                })),
+            );
+        }),
+    );
+}
+
+const { locale, game: gameSlug, category, section } = Astro.params;
+
+const game = gameSlug as GameId;
+const gameData = games[game];
+
+if (!gameData) {
+    throw new Error(`Game not found: ${game}`);
+}
+
+const mediaData = getMediaData(gameData.id);
+
+if (!mediaData) {
+    throw new Error(`Media data not found for ${gameData.id}`);
+}
+
+const mediaCategory = category as MediaCategory;
+
+if (!["artworks", "screenshots"].includes(mediaCategory)) {
+    throw new Error(`Invalid media category: ${category}`);
+}
+
+const sectionEntry = Object.keys(mediaData[mediaCategory]).find(
+    (name) => slugify(name) === section,
+);
+
+if (!sectionEntry) {
+    throw new Error(`Media section not found: ${section}`);
+}
+
+const pageSeo = getPageSeo(
+    game,
+    "artworks",
+    LOCALE_TO_LANG[locale as LocaleSlug],
+);
+---
+
+<BaseLayout
+    title={`${pageSeo?.title ?? gameData.title} | Vice Club`}
+    description={pageSeo?.description ?? gameData.description.paragraphs[0]}
+    canonical={`https://www.viceclub.app/${locale}/${gameSlug}/artworks/${mediaCategory}/${section}`}
+    game={gameData}
+>
+    <main>
+        <MediaGallery
+            client:load
+            gameId={gameData.id}
+            gameSlug={gameSlug}
+            locale={locale}
+            data={mediaData}
+            initialCategory={mediaCategory}
+            sectionSlug={section}
+        />
+    </main>
+</BaseLayout>
