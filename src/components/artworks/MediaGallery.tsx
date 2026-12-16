@@ -1,7 +1,7 @@
 import Title from "@/components/ui/Title";
 import { gamesList, type GameId } from "@/config/games";
 import useLocale from "@/hooks/useLocale";
-import { useMemo, useRef, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { CategorySwitcher } from "./CategorySwitcher";
 import { Lightbox } from "./Lightbox";
 import { flattenCategory, getImageUrl } from "./mediaUtils";
@@ -9,24 +9,37 @@ import { PRIORITY_IMAGE_COUNT, SectionGrid } from "./SectionGrid";
 import type { GameMediaIndex, MediaCategory } from "./types";
 import { useLightbox } from "./useLightbox";
 
+import { useCategoryParam } from "@/components/artworks/useCategoryParam";
 import useT from "@/hooks/useT";
+import { preloadImage } from "@/lib/preloadImage";
 import { AnimatePresence, motion } from "framer-motion";
 import { flushSync } from "react-dom";
-import { preloadImage } from "@/lib/preloadImage";
 import "./artworks.css";
-import { useCategoryParam } from "@/components/artworks/useCategoryParam";
+
+import { slugify } from "./mediaUtils";
 
 interface Props {
     gameId: GameId;
+    gameSlug: string;
+    locale: string;
     data: GameMediaIndex;
+    sectionSlug?: string;
+    initialCategory?: MediaCategory;
 }
 
-export function MediaGallery({ gameId, data }: Props) {
+export function MediaGallery({
+    gameId,
+    gameSlug,
+    locale,
+    data,
+    sectionSlug,
+    initialCategory,
+}: Props) {
     const gameInfo = gamesList.find((item) => item.id === gameId);
     const i18n = useT();
     const lang = useLocale();
 
-    const [category, setCategory] = useCategoryParam();
+    const [category, setCategory] = useCategoryParam(initialCategory);
 
     useEffect(() => {
         document.dispatchEvent(new Event("scroll-to-top"));
@@ -36,18 +49,23 @@ export function MediaGallery({ gameId, data }: Props) {
         () => flattenCategory(data, category),
         [data, category],
     );
-    const lightbox = useLightbox(flatImages);
+    const lightbox = useLightbox(flatImages, Boolean(sectionSlug));
 
     const sections = useMemo(() => {
         let offset = 0;
 
-        return Object.entries(data[category]).map(([section, images]) => {
-            const priorityOffset = offset;
-            offset += images.length;
+        return Object.entries(data[category])
+            .map(([section, images]) => {
+                const priorityOffset = offset;
+                offset += images.length;
 
-            return { section, images, priorityOffset };
-        });
-    }, [data, category]);
+                return { section, images, priorityOffset };
+            })
+            .filter(
+                ({ section }) =>
+                    !sectionSlug || slugify(section) === sectionSlug,
+            );
+    }, [data, category, sectionSlug]);
 
     const preloadCategory = useCallback(
         (target: MediaCategory) => {
@@ -58,12 +76,7 @@ export function MediaGallery({ gameId, data }: Props) {
                     if (remaining <= 0) return;
 
                     preloadImage(
-                        getImageUrl(
-                            gameId,
-                            target,
-                            section,
-                            image.id,
-                        ),
+                        getImageUrl(gameId, target, section, image.id),
                     );
                     remaining--;
                 }
@@ -113,11 +126,13 @@ export function MediaGallery({ gameId, data }: Props) {
 
     return (
         <>
-            <CategorySwitcher
-                active={category}
-                onChange={setCategory}
-                onPreview={preloadCategory}
-            />
+            {!sectionSlug && (
+                <CategorySwitcher
+                    active={category}
+                    onChange={setCategory}
+                    onPreview={preloadCategory}
+                />
+            )}
 
             <motion.div
                 initial={{ opacity: 0, y: 24 }}
@@ -126,15 +141,19 @@ export function MediaGallery({ gameId, data }: Props) {
                     duration: 0.6,
                     ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mx-auto mt-30 w-full max-w-430 max-mobile:mt-0 max-mobile:px-4"
+                className={`mx-auto w-full max-w-430 max-mobile:px-4 ${
+                    sectionSlug ? "mt-0" : "mt-30 max-mobile:mt-0"
+                }`}
             >
-                <div className="mb-12 mt-6 max-w-fit">
-                    <Title
-                        label={i18n("artworks.title", {
-                            fullName: gameInfo?.fullName,
-                        })}
-                    />
-                </div>
+                {!sectionSlug && (
+                    <div className="mb-12 mt-6 max-w-fit">
+                        <Title
+                            label={i18n("artworks.title", {
+                                fullName: gameInfo?.fullName,
+                            })}
+                        />
+                    </div>
+                )}
 
                 <AnimatePresence>
                     <motion.div
@@ -147,8 +166,15 @@ export function MediaGallery({ gameId, data }: Props) {
                             ease: [0.22, 1, 0.36, 1],
                         }}
                     >
-                        {sections.map(
-                            ({ section, images, priorityOffset }) => (
+                        {sections.map(({ section, images, priorityOffset }) => {
+                            const sectionId = slugify(section);
+                            const basePath = `/${locale}/${gameSlug}/artworks`;
+
+                            const navigationHref = sectionSlug
+                                ? `${basePath}?category=${category}#${sectionId}`
+                                : `${basePath}/${category}/${sectionId}`;
+
+                            return (
                                 <SectionGrid
                                     key={section}
                                     gameId={gameId}
@@ -162,9 +188,11 @@ export function MediaGallery({ gameId, data }: Props) {
                                     priorityOffset={priorityOffset}
                                     onSelect={lightbox.open}
                                     registerThumb={registerThumb}
+                                    showAll={Boolean(sectionSlug)}
+                                    allHref={navigationHref}
                                 />
-                            ),
-                        )}
+                            );
+                        })}
                     </motion.div>
                 </AnimatePresence>
             </motion.div>
