@@ -41,14 +41,22 @@ if (!mediaData) {
 ---
 
 <BaseLayout
-    title={pageSeo
-        ? `${pageSeo.title} | Vice Club`
-        : `${gameData.title} | Vice Club`}
+    title={
+        pageSeo
+            ? `${pageSeo.title} | Vice Club`
+            : `${gameData.title} | Vice Club`
+    }
     description={pageSeo?.description ?? gameData.description.paragraphs[0]}
     canonical={`https://www.viceclub.app/${locale}/${game}/artworks`}
     game={gameData}
 >
     <main>
-        <MediaGallery client:load gameId={gameId} data={mediaData} />
+        <MediaGallery
+            client:load
+            gameId={gameId}
+            gameSlug={game}
+            locale={locale}
+            data={mediaData}
+        />
     </main>
 </BaseLayout>
