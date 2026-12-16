@@ -3,13 +3,17 @@ import type {
     MediaCategory,
 } from "@/components/artworks/types";
 
+import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
+
 import {
     getCaption,
     getImageUrl,
     getSectionLabel,
+    slugify,
 } from "@/components/artworks/mediaUtils";
 import CopyLink from "@/components/ui/CopyLink";
 import CountBadge from "@/components/ui/CountBadge";
+import useT from "@/hooks/useT";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -22,15 +26,8 @@ interface Props {
     priorityOffset: number;
     onSelect: (image: FlatImageEntry) => void;
     registerThumb: (id: string, el: HTMLImageElement | null) => void;
-}
-
-function slugify(value: string) {
-    return value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "");
+    showAll?: boolean;
+    allHref?: string;
 }
 
 export const PRIORITY_IMAGE_COUNT = 9;
@@ -86,9 +83,14 @@ export function SectionGrid({
     priorityOffset,
     onSelect,
     registerThumb,
+    showAll = false,
+    allHref,
 }: Props) {
+    const t = useT();
     const slug = slugify(section);
     const label = getSectionLabel(section, lang);
+
+    const visibleImages = showAll ? images : images.slice(0, 15);
 
     function handleSelect(
         e: React.MouseEvent<HTMLButtonElement>,
@@ -118,16 +120,46 @@ export function SectionGrid({
             id={slug}
             className="mx-auto w-full max-mobile:mt-20 first:mobile:mt-30 mobile:mt-50 flex max-w-430 flex-col scroll-mt-50"
         >
-            <h3 className="mb-8 flex items-center gap-3 text-4xl font-medium text-indigo-50 max-mobile:max-w-120 max-mobile:text-2xl group">
-                <span className="min-w-0 truncate">{label}</span>
+            <h3 className="mb-8 flex items-center justify-between gap-4 font-medium text-violet-200 max-mobile:max-w-120 max-mobile:text-2xl">
+                <div className="flex min-w-0 items-center gap-4 text-[40px] max-mobile:text-2xl group">
+                    <span className="min-w-0 truncate">{label}</span>
 
-                <CountBadge count={images.length} />
+                    <CountBadge count={images.length} />
 
-                <CopyLink id={slug} label={label} searchParams={{ category }} />
+                    <CopyLink
+                        id={slug}
+                        label={label}
+                        searchParams={{ category }}
+                    />
+                </div>
+
+                {((!showAll && images.length > 15) || showAll) && allHref && (
+                    <a
+                        href={allHref}
+                        aria-label={
+                            showAll
+                                ? `Volver a ${label}🌴`
+                                : `Ver todos los ${images.length} elementos de ${label}🌴`
+                        }
+                        className="flex h-7 shrink-0 items-center gap-2 text-lg text-violet-200 transition-colors duration-250 hover:text-yellow-100 max-mobile:text-sm"
+                    >
+                        {showAll ? (
+                            <>
+                                <IconArrowLeft size={22} stroke={1.8} />
+                                <span>{t("common.buttons.goBack")}</span>
+                            </>
+                        ) : (
+                            <>
+                                <span>{t("common.buttons.seeAll")}</span>
+                                <IconArrowRight size={22} stroke={1.8} />
+                            </>
+                        )}
+                    </a>
+                )}
             </h3>
 
             <div className="grid w-full lg:grid-cols-3 md:grid-cols-2 gap-x-6 gap-y-8 max-mobile:grid-cols-1">
-                {images.map((image, index) => {
+                {visibleImages.map((image, index) => {
                     const url = getImageUrl(
                         gameId,
                         category,
@@ -136,8 +168,9 @@ export function SectionGrid({
                     );
 
                     const caption = getCaption(image.caption, lang);
-                    const isPriority =
-                        priorityOffset + index < PRIORITY_IMAGE_COUNT;
+                    const isPriority = showAll
+                        ? index < PRIORITY_IMAGE_COUNT
+                        : priorityOffset + index < PRIORITY_IMAGE_COUNT;
 
                     return (
                         <button
