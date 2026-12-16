@@ -19,7 +19,7 @@ export default function Title({ label, options, align = "center" }: Props) {
         >
             {t(label, options)}
             <div
-                className={`w-52 h-0.5 bg-linear-90 from-pink-300 mt-2 ${
+                className={`w-full max-w-90 h-0.5 bg-linear-90 from-pink-400 to-transparent to-95% mt-2 ${
                     isCentered ? "max-mobile:mx-auto" : ""
                 }`}
             ></div>
