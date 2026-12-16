@@ -4,6 +4,8 @@ import { useUrlParam } from "@/hooks/useUrlParam";
 const CATEGORIES: MediaCategory[] = ["artworks", "screenshots"];
 const DEFAULT_CATEGORY: MediaCategory = "artworks";
 
-export function useCategoryParam() {
-    return useUrlParam("category", CATEGORIES, DEFAULT_CATEGORY);
+export function useCategoryParam(
+    initialCategory: MediaCategory = DEFAULT_CATEGORY,
+) {
+    return useUrlParam("category", CATEGORIES, initialCategory);
 }
