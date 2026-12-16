@@ -110,7 +110,7 @@ export function StationSelector({
                                     damping: 20,
                                 }}
                                 className={clsx(
-                                    "group relative bg-[color-mix(in_oklch,var(--radio-station-accent)_30%,black)] rounded-2xl px-2 py-8 w-full min-h-40 flex flex-col items-center justify-center transition-[background-color,border-color,box-shadow] duration-300 cursor-pointer border border-white/7 hover:ring-4 hover:ring-[color-mix(in_oklch,var(--radio-station-accent)_50%,white)] focus-visible:border-yellow-200 outline-none overflow-hidden",
+                                    "group relative bg-[color-mix(in_oklch,var(--radio-station-accent)_30%,black)] rounded-2xl px-2 py-8 flex-1 w-full min-h-40 flex flex-col items-center justify-center transition-[background-color,border-color,box-shadow] duration-300 cursor-pointer border border-white/7 hover:ring-4 hover:ring-[color-mix(in_oklch,var(--radio-station-accent)_50%,white)] focus-visible:border-yellow-200 outline-none overflow-hidden",
                                     isActive &&
                                         "border-violet-300 bg-[#37344D] border ring-4 ring-[color-mix(in_oklch,var(--radio-station-accent)_70%,white)] transition-all duration-150",
                                 )}
