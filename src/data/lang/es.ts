@@ -1631,6 +1631,7 @@ export default {
             accept: "Aceptar",
             confirm: "Confirmar",
             goBack: "Volver atrás",
+            seeAll: "Ver todo",
             selectPlatform: "Seleccionar plataforma",
             download: "Descargar",
             export: "Exportar",

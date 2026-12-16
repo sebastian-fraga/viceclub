@@ -1628,6 +1628,7 @@ export default {
             accept: "Aceitar",
             confirm: "Confirmar",
             goBack: "Voltar",
+            seeAll: "Ver tudo",
             selectPlatform: "Selecionar plataforma",
             download: "Baixar",
             export: "Exportar",

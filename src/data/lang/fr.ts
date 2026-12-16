@@ -1630,6 +1630,7 @@ export default {
             accept: "Accepter",
             confirm: "Confirmer",
             goBack: "Retour en arrière",
+            seeAll: "Tout voir",
             selectPlatform: "Sélectionner une plateforme",
             download: "Télécharger",
             export: "Exporter",
