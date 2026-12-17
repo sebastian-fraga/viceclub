@@ -1,47 +1,102 @@
+import { MARKER_COLORS } from "./markerColors";
+
 export const LCS_MARKERS = {
     hiddenPackages_LCS: {
+        category: "collectibles",
         icon: "/assets/images/maps/LCS/icons/hiddenPackage.webp",
+        color: MARKER_COLORS.green,
+        label: "maps.markers.collectibles.common.hiddenPackages",
+        singularLabel: "maps.markers.collectibles.common.hiddenPackage",
     },
     stuntJumps_LCS: {
+        category: "collectibles",
         icon: "/assets/images/maps/common/stuntJump.webp",
+        color: MARKER_COLORS.orange,
+        label: "maps.markers.collectibles.common.stuntJumps",
+        singularLabel: "maps.markers.collectibles.common.stuntJump",
     },
     rampages_LCS: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/rampage.webp",
+        color: MARKER_COLORS.sky,
+        label: "maps.markers.sideMissions.common.rampages",
+        singularLabel: "maps.markers.sideMissions.common.rampage",
     },
     noodlePunk: {
+        category: "sideMissions",
         icon: "/assets/images/maps/LCS/icons/noodlePunk.webp",
+        color: MARKER_COLORS.salmon,
+        label: "maps.markers.sideMissions.lcs.noodlePunk",
     },
     pizzaBoy_LCS: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/pizzaBoy.webp",
+        color: MARKER_COLORS.amber,
+        label: "maps.markers.sideMissions.common.pizzaBoy",
     },
     seeTheSightBeforeYouFlight: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/plane.webp",
+        color: MARKER_COLORS.sand,
+        label: "maps.markers.sideMissions.lcs.touristGuide",
     },
     carSalesman: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/key.webp",
+        color: MARKER_COLORS.cyan,
+        label: "maps.markers.sideMissions.lcs.carSalesman",
     },
     bikeSalesman: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/key.webp",
+        color: MARKER_COLORS.blue,
+        label: "maps.markers.sideMissions.lcs.bikeSalesman",
     },
     karmageddon: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/crash.webp",
+        color: MARKER_COLORS.magenta,
+        label: "Karmageddon",
     },
     slashTv: {
+        category: "sideMissions",
         icon: "/assets/images/maps/LCS/icons/slashTv.webp",
+        color: MARKER_COLORS.purple,
+        label: "Slash TV",
     },
     trashDash: {
+        category: "sideMissions",
         icon: "/assets/images/maps/LCS/icons/trashDash.webp",
-    },
-    driveBy: {
-        icon: "/assets/images/maps/LCS/icons/driveBy.webp",
+        color: MARKER_COLORS.mint,
+        label: "maps.markers.sideMissions.lcs.trashDash",
+        singularLabel: "maps.markers.sideMissions.lcs.trashDashSingular",
     },
     rcMission_LCS: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/rc.webp",
+        color: MARKER_COLORS.yellow,
+        label: "maps.markers.sideMissions.common.rcMissions",
+        singularLabel: "maps.markers.sideMissions.vc.rcMission",
     },
     offRoad_LCS: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/offRoad.webp",
+        color: MARKER_COLORS.lime,
+        label: "maps.markers.sideMissions.common.offRoadMissions",
+        singularLabel: "maps.markers.sideMissions.common.offRoadMission",
     },
     streetRaces_LCS: {
+        category: "sideMissions",
         icon: "/assets/images/maps/common/streetRace.webp",
+        color: MARKER_COLORS.white,
+        label: "maps.markers.sideMissions.common.streetRaces",
+        singularLabel: "maps.markers.sideMissions.common.race",
+    },
+    driveBy: {
+        category: "challenges",
+        icon: "/assets/images/maps/LCS/icons/driveBy.webp",
+        color: MARKER_COLORS.pink,
+        label: "maps.markers.challenges.lcs.driveBys",
+        singularLabel: "maps.markers.challenges.lcs.driveBy",
     },
 } as const;
