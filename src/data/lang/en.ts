@@ -1601,6 +1601,15 @@ export default {
     },
     footer: {
         socialNetworks: "Social media",
+        support: {
+            title: "Support Vice Club",
+            subtitle:
+                "Vice Club will never have ads, but if you enjoy the project, any contribution is more than welcome. It helps me cover the costs of keeping everything running and continuing to improve the website.",
+            tooltips: {
+                cafecito: "Only in Argentina",
+                "ko-fi": "Available worldwide",
+            },
+        },
         disclaimer: {
             1: "Vice Club is an independent fan website and is not affiliated with, endorsed by, or sponsored by Take-Two Interactive or Rockstar Games.",
             2: "Grand Theft Auto and its related trademarks, characters, and elements are the property of their respective owners.",
