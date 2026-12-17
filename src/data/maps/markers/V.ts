@@ -24,10 +24,10 @@ export const V_MARKERS = {
     },
     underTheBridge: {
         category: "challenges",
-        icon: "/assets/images/maps/V/icons/underTheBridge.webp",
+        icon: "/assets/images/maps/common/underTheBridge.webp",
         color: MARKER_COLORS.cyan,
-        label: "maps.markers.challenges.v.underTheBridgeChallenges",
-        singularLabel: "maps.markers.challenges.v.underTheBridge",
+        label: "maps.markers.challenges.common.underTheBridgeChallenges",
+        singularLabel: "maps.markers.challenges.common.underTheBridge",
     },
     knifeFlights: {
         category: "challenges",

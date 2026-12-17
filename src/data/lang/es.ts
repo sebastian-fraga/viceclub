@@ -1223,6 +1223,10 @@ export default {
             },
             challenges: {
                 title: "Desafíos",
+                common: {
+                    underTheBridgeChallenges: "Desafíos bajo el puente",
+                    underTheBridge: "Desafío bajo el puente",
+                },
                 sa: {
                     bmx: "Desafío BMX",
                     nrg: "Desafío NRG-500",
@@ -1232,8 +1236,6 @@ export default {
                     driveBy: "Misión de copiloto",
                 },
                 v: {
-                    underTheBridgeChallenges: "Desafíos bajo el puente",
-                    underTheBridge: "Desafío bajo el puente",
                     knifeFlights: "Vuelos a cuchillo",
                     knifeFlight: "Vuelo a cuchillo",
                 },

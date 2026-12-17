@@ -1223,6 +1223,10 @@ export default {
             },
             challenges: {
                 title: "Challenges",
+                common: {
+                    underTheBridgeChallenges: "Under the bridge challenges",
+                    underTheBridge: "Under the bridge challenge",
+                },
                 sa: {
                     bmx: "BMX Challenge",
                     nrg: "NRG-500 Challenge",
@@ -1232,8 +1236,6 @@ export default {
                     driveBy: "Drive-by challenge",
                 },
                 v: {
-                    underTheBridgeChallenges: "Under the bridge challenges",
-                    underTheBridge: "Under the bridge challenge",
                     knifeFlights: "Knife flights",
                     knifeFlight: "Knife flight",
                 },
