@@ -1,5 +1,5 @@
-import { colorGradient } from "@/components/maps/utils/colorGradient";
 import ToggleButton from "@/components/maps/ToggleButton";
+import { colorGradient } from "@/components/maps/utils/colorGradient";
 import {
     getRenderableTypes,
     getTypeIds,
@@ -107,13 +107,15 @@ export default function SectionContent({
                                                     alt={i18n(
                                                         "maps.accessibility.collectibleImage",
                                                     )}
-                                                    className="h-12 w-12 shrink-0 rounded-xl object-contain p-1.5"
+                                                    className="h-12 w-12 shrink-0 rounded-lg object-contain p-1"
                                                     style={{
                                                         background:
                                                             colorGradient(
                                                                 meta.color,
                                                             ),
-                                                        boxShadow: `0 0 4px ${meta.color}`,
+                                                        boxShadow: `0 0 2px ${meta.color}`,
+                                                        border: "1.5px solid",
+                                                        borderColor: `color-mix(in srgb, ${meta.color} 5%, black)`,
                                                     }}
                                                 />
 

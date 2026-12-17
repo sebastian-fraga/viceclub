@@ -1,6 +1,6 @@
-import { colorGradient } from "@/components/maps/utils/colorGradient";
 import type { CollectibleData } from "@/components/maps/types";
 import { COLLECTIBLE_IMAGE_SIZES } from "@/components/maps/utils/collectibleImage";
+import { colorGradient } from "@/components/maps/utils/colorGradient";
 import useT from "@/hooks/useT";
 import { preloadImage } from "@/lib/preloadImage";
 import { motion } from "framer-motion";
@@ -37,9 +37,9 @@ export const guidePointIcon = (color: string) => {
 interface AnimatedMarkerProps {
     collectible: CollectibleData;
     marker: {
-        icon?: string;
+        icon: string;
+        color: string;
     };
-    meta: { color: string };
     height: number;
     isCompleted: boolean;
     isSelected: boolean;
@@ -52,7 +52,6 @@ interface AnimatedMarkerProps {
 export default function AnimatedMarker({
     collectible,
     marker,
-    meta,
     height,
     isCompleted,
     isSelected,
@@ -66,8 +65,8 @@ export default function AnimatedMarker({
         const icon = divIcon({
             className: "custom-leaflet-marker",
             html: el,
-            iconSize: [42, 42],
-            iconAnchor: [21, 21],
+            iconSize: [36, 36],
+            iconAnchor: [18, 18],
         });
         return { customIcon: icon, containerEl: el };
     }, []);
@@ -88,7 +87,7 @@ export default function AnimatedMarker({
                             [height - collectible.y, collectible.x],
                         ]}
                         pathOptions={{
-                            color: meta.color,
+                            color: marker.color,
                             dashArray: "6, 8",
                             weight: 3,
                             opacity: 0.9,
@@ -100,7 +99,7 @@ export default function AnimatedMarker({
                             height - collectible.guide.fromY,
                             collectible.guide.fromX,
                         ]}
-                        icon={guidePointIcon(meta.color)}
+                        icon={guidePointIcon(marker.color)}
                         interactive={false}
                         zIndexOffset={999}
                     />
@@ -143,15 +142,15 @@ export default function AnimatedMarker({
                             stiffness: 350,
                             damping: 25,
                         }}
-                        className="size-10 max-mobile:size-8 rounded-full cursor-pointer"
+                        className="size-9 max-mobile:size-8 rounded-md cursor-pointer"
                     >
                         <motion.img
                             src={marker.icon}
                             alt={t("maps.accessibility.collectibleImage")}
                             animate={{
                                 boxShadow: isSelected
-                                    ? `0 0 0 3px #000000, 0 0 20px ${meta.color}, 0 0 35px ${meta.color}`
-                                    : `1px 1px 10px ${meta.color}`,
+                                    ? `0 0 0 3px #000000, 0 0 20px ${marker.color}, 0 0 35px ${marker.color}`
+                                    : `1px 1px 10px ${marker.color}`,
                             }}
                             transition={{ duration: 0.2 }}
                             style={{
@@ -159,11 +158,11 @@ export default function AnimatedMarker({
                                 height: "100%",
                                 objectFit: "contain",
                                 display: "block",
-                                background: colorGradient(meta.color),
-                                borderRadius: "100%",
-                                padding: "2px",
+                                background: colorGradient(marker.color),
+                                borderRadius: "8px",
+                                padding: "3px",
                                 border: "1px solid",
-                                borderColor: `color-mix(in srgb, ${meta.color} 65%, black)`,
+                                borderColor: `color-mix(in srgb, ${marker.color} 25%, black)`,
                             }}
                         />
                     </motion.div>,
