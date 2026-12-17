@@ -22,10 +22,17 @@ export const IV_MARKERS = {
         label: "maps.markers.collectibles.iv.seagulls",
         singularLabel: "maps.markers.collectibles.iv.seagull",
     },
+    underTheBridge: {
+        category: "challenges",
+        icon: "/assets/images/maps/common/underTheBridge.webp",
+        color: MARKER_COLORS.cyan,
+        label: "maps.markers.challenges.common.underTheBridgeChallenges",
+        singularLabel: "maps.markers.challenges.common.underTheBridge",
+    },
     randomCharacters: {
         category: "sideMissions",
         icon: "/assets/images/maps/IV/icons/randomCharacter.webp",
-        color: MARKER_COLORS.violet,
+        color: MARKER_COLORS.mint,
         label: "maps.markers.sideMissions.iv.randomCharacters",
         singularLabel: "maps.markers.sideMissions.iv.randomCharacter",
     },
