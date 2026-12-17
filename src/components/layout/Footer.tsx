@@ -18,7 +18,7 @@ export default function Footer() {
             style={{ transition: "margin-left 0.3s" }}
             className="relative z-20 ml-0 mobile:ml-(--sidebar-width) bg-slate-950 pt-16 text-neutral-50 flex flex-col overflow-hidden border-t border-slate-100/10"
         >
-            <div className="flex flex-col lg:flex-row items-center justify-between w-full gap-8 px-6 mobile:px-12 lg:px-32 pb-12">
+            <div className="flex flex-col lg:flex-row items-center lg:items-center justify-between w-full gap-10 px-6 mobile:px-12 lg:px-32 pb-12">
                 <div className="relative flex items-center gap-4 shrink-0">
                     <div className="absolute inset-0 z-0 bg-linear-to-r from-pink-700/40 via-yellow-200/25 to-blue-500/30 blur-2xl"></div>
 
@@ -29,10 +29,10 @@ export default function Footer() {
                     </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center lg:justify-end gap-10 w-full lg:w-auto">
+                <div className="flex flex-col items-center lg:items-end gap-6 w-full lg:w-auto">
                     <nav
                         aria-label={t("footer.socialNetworks")}
-                        className="flex items-center gap-3"
+                        className="flex items-center justify-center lg:justify-end gap-3"
                     >
                         <a
                             href="https://github.com/sebastian-fraga/viceclub"
