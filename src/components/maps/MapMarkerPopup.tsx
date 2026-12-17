@@ -1,6 +1,5 @@
 import RequirementsPanel from "@/components/maps/RequirementsPanel";
 import type { CollectibleData } from "@/components/maps/types";
-import { getTypeMeta } from "@/components/maps/types/categories";
 import {
     COLLECTIBLE_IMAGE_SIZES,
     getCollectibleImageSrcSet,
@@ -8,8 +7,9 @@ import {
     getThumbWidthFromUrl,
 } from "@/components/maps/utils/collectibleImage";
 import { getDescription } from "@/components/maps/utils/getLabels";
-import CountBadge from "@/components/ui/CountBadge";
 import CloseButton from "@/components/ui/CloseButton";
+import CountBadge from "@/components/ui/CountBadge";
+import { MAP_MARKERS } from "@/data/maps/markers";
 import { useIsAtBottom } from "@/hooks/useIsAtBottom";
 import useLocale from "@/hooks/useLocale";
 import useT from "@/hooks/useT";
@@ -58,12 +58,12 @@ const MapMarkerPopup = forwardRef<HTMLDivElement, MapMarkerPopupProps>(
             widths: number[];
         } | null>(null);
 
-        const meta = getTypeMeta(type);
-        if (!meta) return null;
+        const marker = MAP_MARKERS[gameId]?.[type];
+        if (!marker) return null;
 
-        const displayLabel = meta?.singularLabel
-            ? i18n(meta.singularLabel)
-            : i18n(meta.label);
+        const displayLabel = marker.singularLabel
+            ? i18n(marker.singularLabel)
+            : i18n(marker.label);
 
         const imageSrc = getCollectibleImageUrl(
             gameId,

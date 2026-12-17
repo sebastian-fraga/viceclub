@@ -26,11 +26,6 @@ interface MapMarkersProps {
     ) => void;
 }
 
-interface TypeMeta {
-    color: string;
-    label: string;
-}
-
 export default function MapMarkers({
     gameId,
     variant,
@@ -68,18 +63,14 @@ export default function MapMarkers({
                     Record<string, CollectibleData[]> | undefined,
                 ][]
             ).flatMap(([categoryKey, typesRecord]) => {
-                const category = MAP_CATEGORIES[categoryKey];
-                if (!category || !typesRecord) return [];
+                if (!MAP_CATEGORIES[categoryKey] || !typesRecord) return [];
 
-                const typeMetas = category.types as Record<string, TypeMeta>;
+                return Object.entries(typesRecord).flatMap(([type, items]) => {
+                    const marker = markers?.[type];
 
-                return Object.entries(typesRecord).flatMap(([type, items]) =>
-                    items.map((collectible) => {
-                        const marker = markers?.[type as keyof typeof markers];
-                        const meta = typeMetas[type];
+                    if (!marker || marker.category !== categoryKey) return [];
 
-                        if (!marker || !meta) return null;
-
+                    return items.map((collectible) => {
                         const uniqueId = `${type}_${collectible.id}`;
                         const isCompleted = completedIds.has(uniqueId);
                         const isSelected = selectedId === uniqueId;
@@ -89,7 +80,6 @@ export default function MapMarkers({
                                 key={uniqueId}
                                 collectible={collectible}
                                 marker={marker}
-                                meta={meta}
                                 height={height}
                                 isCompleted={isCompleted}
                                 isSelected={isSelected}
@@ -111,8 +101,8 @@ export default function MapMarkers({
                                 }
                             />
                         );
-                    }),
-                );
+                    });
+                });
             })}
         </>
     );

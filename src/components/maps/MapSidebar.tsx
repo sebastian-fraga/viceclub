@@ -5,7 +5,7 @@ import {
     MAP_CATEGORIES,
     type MapCategory,
 } from "@/components/maps/types/categories";
-import type { TypeMeta } from "@/components/maps/utils/sectionUtils";
+import CloseButton from "@/components/ui/CloseButton";
 import { MAP_MARKERS } from "@/data/maps/markers";
 import { useIsAtBottom } from "@/hooks/useIsAtBottom";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -13,7 +13,6 @@ import useT from "@/hooks/useT";
 import { themeToCssVars } from "@/lib/theme";
 import type { GameTheme } from "@/types/game";
 import { IconFilter } from "@tabler/icons-react";
-import CloseButton from "@/components/ui/CloseButton";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import { createPortal } from "react-dom";
@@ -48,10 +47,11 @@ export default function MapSidebar({
         .map((categoryKey) => ({
             key: categoryKey,
             label: MAP_CATEGORIES[categoryKey].label,
-            types: MAP_CATEGORIES[categoryKey].types as Record<
-                string,
-                TypeMeta
-            >,
+            types: Object.fromEntries(
+                Object.entries(markers ?? {})
+                    .filter(([, marker]) => marker.category === categoryKey)
+                    .map(([type, marker]) => [type, marker]),
+            ),
             typesData: data[categoryKey],
         }))
         .filter(
