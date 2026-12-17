@@ -1,4 +1,3 @@
-import { getTypeMeta } from "@/components/maps/types/categories";
 import {
     GAME_SECTIONS,
     SECTIONS_METADATA,
@@ -70,17 +69,14 @@ export default function ExploreSections({ game, variantId }: Props) {
             completedMapIds.has(`${type}_${item.id}`),
         ).length;
 
+        const marker = MAP_MARKERS[game.id as keyof typeof MAP_MARKERS]?.[type];
+
         return {
             type,
             completed,
             total,
             pct: total > 0 ? Math.round((completed / total) * 100) : 0,
-            icon: (
-                MAP_MARKERS[game.id as keyof typeof MAP_MARKERS] as
-                    | Record<string, { icon: string }>
-                    | undefined
-            )?.[type]?.icon,
-            meta: getTypeMeta(type),
+            marker,
         };
     });
 
@@ -307,18 +303,19 @@ export default function ExploreSections({ game, variantId }: Props) {
                                             }}
                                             className="relative my-2 flex items-center gap-2.5 text-sm text-neutral-500"
                                         >
-                                            {activeProgress.icon && (
+                                            {activeProgress.marker?.icon && (
                                                 <span
                                                     className="flex size-7 shrink-0 items-center justify-center rounded-full"
                                                     style={{
                                                         backgroundColor:
-                                                            activeProgress.meta
-                                                                ?.color,
+                                                            activeProgress
+                                                                .marker?.color,
                                                     }}
                                                 >
                                                     <img
                                                         src={
-                                                            activeProgress.icon
+                                                            activeProgress
+                                                                .marker?.icon
                                                         }
                                                         loading="lazy"
                                                         alt=""
@@ -329,7 +326,7 @@ export default function ExploreSections({ game, variantId }: Props) {
 
                                             <span className="font-body-condensed text-white/80">
                                                 {t(
-                                                    activeProgress.meta
+                                                    activeProgress.marker
                                                         ?.label ?? "",
                                                 )}
                                             </span>
