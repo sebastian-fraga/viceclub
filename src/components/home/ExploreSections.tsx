@@ -91,7 +91,7 @@ export default function ExploreSections({ game, variantId }: Props) {
             setActiveMapProgress(
                 (current) => (current + 1) % mapProgress.length,
             );
-        }, 4500);
+        }, 3000);
 
         return () => clearInterval(interval);
     }, [mapProgress.length]);
@@ -301,15 +301,17 @@ export default function ExploreSections({ game, variantId }: Props) {
                                                 duration: 0.25,
                                                 ease: "easeOut",
                                             }}
-                                            className="relative my-2 flex items-center gap-2.5 text-sm text-neutral-500"
+                                            className="relative my-2 flex items-center gap-2 text-sm text-neutral-500"
                                         >
                                             {activeProgress.marker?.icon && (
                                                 <span
-                                                    className="flex size-7 shrink-0 items-center justify-center rounded-full"
+                                                    className="flex size-7 shrink-0 items-center justify-center rounded-lg border p-1"
                                                     style={{
                                                         backgroundColor:
                                                             activeProgress
-                                                                .marker?.color,
+                                                                .marker.color,
+                                                        border: `1.5px solid color-mix(in srgb, ${activeProgress.marker.color} 15%, black)`,
+                                                        boxShadow: `0 0 2px ${activeProgress.marker.color}`,
                                                     }}
                                                 >
                                                     <img
@@ -324,7 +326,7 @@ export default function ExploreSections({ game, variantId }: Props) {
                                                 </span>
                                             )}
 
-                                            <span className="font-body-condensed text-white/80">
+                                            <span className="tracking-wide text-white/85">
                                                 {t(
                                                     activeProgress.marker
                                                         ?.label ?? "",
