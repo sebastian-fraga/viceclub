@@ -1,0 +1,14 @@
+name: Update Portfolio
+
+on:
+    push:
+        branches:
+            - main
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Trigger portfolio deployment
+              run: curl -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
