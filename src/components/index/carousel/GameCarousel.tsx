@@ -122,7 +122,7 @@ export default function GameCarousel() {
             : "black 100%",
     ].join(", ");
     const carouselButtonClass =
-        "rounded-full p-4 max-mobile:p-2.5 text-slate-300 bg-(--button-bg) transition duration-300 cursor-pointer hover:bg-(--button-bg-hover) disabled:!cursor-not-allowed disabled:!opacity-30 disabled:hover:bg-(--button-bg)";
+        "rounded-full p-4 max-mobile:p-2.5 text-slate-300 hover:text-violet-300 bg-(--button-bg) transition duration-300 cursor-pointer hover:bg-(--button-bg-hover) disabled:!cursor-not-allowed disabled:!opacity-30 disabled:hover:bg-(--button-bg)";
 
     return (
         <section
