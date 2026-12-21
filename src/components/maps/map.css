@@ -2,3 +2,13 @@
     background: transparent !important;
     z-index: 0;
 }
+
+.guide-flow {
+    animation: guide-flow 0.8s linear infinite;
+}
+
+@keyframes guide-flow {
+    to {
+        stroke-dashoffset: -14;
+    }
+}
