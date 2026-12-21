@@ -8,6 +8,28 @@ interface UseMapSelectionParams {
     height: number;
 }
 
+const getHiddenKey = (gameId: string) => `hidden_types_${gameId}`;
+
+function loadHiddenTypes(gameId: string): Set<string> {
+    try {
+        const saved = localStorage.getItem(getHiddenKey(gameId));
+        return saved ? new Set(JSON.parse(saved)) : new Set();
+    } catch {
+        return new Set();
+    }
+}
+
+function persistHiddenTypes(gameId: string, types: Set<string>) {
+    try {
+        localStorage.setItem(
+            getHiddenKey(gameId),
+            JSON.stringify(Array.from(types)),
+        );
+    } catch {
+        // localStorage access denied: function works but it's non-persistent 
+    }
+}
+
 export function useMapSelection({
     data,
     gameId,
@@ -19,7 +41,7 @@ export function useMapSelection({
         const searchParams = new URLSearchParams(window.location.search);
         const typeParam = searchParams.get("type");
 
-        if (!typeParam) return new Set();
+        if (!typeParam) return loadHiddenTypes(gameId);
 
         const allTypes = Object.values(data).flatMap((typesRecord) =>
             typesRecord ? Object.keys(typesRecord) : [],
@@ -29,7 +51,7 @@ export function useMapSelection({
             (type) => type === typeParam || type === `${typeParam}_${gameId}`,
         );
 
-        if (!targetType) return new Set();
+        if (!targetType) return loadHiddenTypes(gameId);
 
         return new Set(allTypes.filter((type) => type !== targetType));
     });
@@ -110,6 +132,8 @@ export function useMapSelection({
                 next.add(type);
             }
 
+            persistHiddenTypes(gameId, next);
+
             return next;
         });
     };
@@ -127,6 +151,8 @@ export function useMapSelection({
                     next.delete(type);
                 }
             }
+
+            persistHiddenTypes(gameId, next);
 
             return next;
         });
