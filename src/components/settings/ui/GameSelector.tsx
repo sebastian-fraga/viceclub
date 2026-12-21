@@ -26,10 +26,10 @@ export function GameSelector({ selected, onChange }: GameSelectorProps) {
                 return (
                     <label
                         key={game.id}
-                        className={`flex cursor-pointer items-center gap-3 rounded-md px-3 py-5 text-sm transition-colors select-none max-mobile:gap-2 max-mobile:px-2 max-mobile:py-1.5 ${
+                        className={`flex cursor-pointer items-center gap-3 rounded-md pl-3 pr-5 py-5 text-sm transition-colors select-none max-mobile:gap-2 max-mobile:pl-2 max-mobile:pr-4  max-mobile:py-1.5 ${
                             isChecked
-                                ? "bg-red-500/10 text-white"
-                                : "text-white/70 hover:bg-white/5"
+                                ? "bg-red-500/10 text-white font-medium"
+                                : "text-white/70 hover:bg-white/5 font-normal"
                         }`}
                     >
                         <input
@@ -61,7 +61,7 @@ export function GameSelector({ selected, onChange }: GameSelectorProps) {
                             className="w-12 shrink-0 object-contain max-mobile:w-8"
                         />
 
-                        <span className="text-sm font-medium max-mobile:text-xs max-mobile:line-clamp-2">
+                        <span className="text-sm/5 max-mobile:text-xs max-mobile:line-clamp-2">
                             {game.fullName}
                         </span>
                     </label>
