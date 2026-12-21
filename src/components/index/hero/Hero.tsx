@@ -1,16 +1,69 @@
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import useT from "@/hooks/useT";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+    AnimatePresence,
+    motion,
+    useReducedMotion,
+    type MotionStyle,
+} from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-const HERO_IMAGES = [
-    "/assets/images/hero/1.webp",
-    "/assets/images/hero/2.webp",
-    "/assets/images/hero/3.webp",
-    "/assets/images/hero/4.webp",
-    "/assets/images/hero/5.webp",
-    "/assets/images/hero/6.webp",
-    "/assets/images/hero/7.webp",
-    "/assets/images/hero/8.webp",
+type HeroImage = {
+    src: string;
+    position?: string; // object-position en desktop: "X Y"
+    mobilePosition?: string; // en mobile solo se nota la X
+    mobileTop?: string; // vertical en mobile: de "0%" a "-20%"
+};
+
+const HERO_IMAGES: HeroImage[] = [
+    {
+        src: "/assets/images/hero/1.webp",
+        position: "50% -20%",
+        mobilePosition: "65% 20%",
+        mobileTop: "-5%",
+    },
+    {
+        src: "/assets/images/hero/2.webp",
+        position: "50% -15%",
+        mobilePosition: "65% 20%",
+        mobileTop: "0%",
+    },
+    {
+        src: "/assets/images/hero/3.webp",
+        position: "50% 45%",
+        mobilePosition: "70% 20%",
+        mobileTop: "-10%",
+    },
+    {
+        src: "/assets/images/hero/4.webp",
+        position: "50% 25%",
+        mobilePosition: "75% 20%",
+        mobileTop: "0%",
+    },
+    {
+        src: "/assets/images/hero/5.webp",
+        position: "0% 90%",
+        mobilePosition: "65% 20%",
+        mobileTop: "-20%",
+    },
+    {
+        src: "/assets/images/hero/6.webp",
+        position: "50% -15%",
+        mobilePosition: "35% 20%",
+        mobileTop: "-10%",
+    },
+    {
+        src: "/assets/images/hero/7.webp",
+        position: "50% -15%",
+        mobilePosition: "50% 20%",
+        mobileTop: "0%",
+    },
+    {
+        src: "/assets/images/hero/8.webp",
+        position: "50% -30%",
+        mobilePosition: "35% 20%",
+        mobileTop: "0%",
+    },
 ];
 
 const ROTATE_INTERVAL_MS = 9500;
@@ -26,7 +79,7 @@ function shuffle<T>(array: T[]): T[] {
     return result;
 }
 
-function buildDeck(previousLast?: string): string[] {
+function buildDeck(previousLast?: HeroImage): HeroImage[] {
     const deck = shuffle(HERO_IMAGES);
 
     if (deck[0] === previousLast && deck.length > 1) {
@@ -44,12 +97,13 @@ function preload(src: string) {
 export default function Hero() {
     const t = useT();
     const shouldReduceMotion = useReducedMotion();
+    const isPortrait = useMediaQuery("(orientation: portrait)");
 
-    const [deck, setDeck] = useState<string[]>(HERO_IMAGES);
+    const [deck, setDeck] = useState<HeroImage[]>(HERO_IMAGES);
     const [index, setIndex] = useState(0);
     const [hasRotated, setHasRotated] = useState(false);
 
-    const nextDeckRef = useRef<string[] | null>(null);
+    const nextDeckRef = useRef<HeroImage[] | null>(null);
 
     useEffect(() => {
         const [first, ...rest] = HERO_IMAGES;
@@ -67,7 +121,7 @@ export default function Hero() {
 
         const next = isLast ? nextDeckRef.current?.[0] : deck[index + 1];
 
-        if (next) preload(next);
+        if (next) preload(next.src);
     }, [deck, index, shouldReduceMotion]);
 
     useEffect(() => {
@@ -96,11 +150,11 @@ export default function Hero() {
 
     const imageInitial = shouldReduceMotion
         ? { opacity: 0 }
-        : { opacity: 0, scale: 1.08, x: -30 };
+        : { opacity: 0, scale: 1.08, x: isPortrait ? "0%" : "-2%" };
 
     const imageAnimate = shouldReduceMotion
         ? { opacity: 1 }
-        : { opacity: 1, scale: 1.12, x: 30 };
+        : { opacity: 1, scale: 1.12, x: isPortrait ? "0%" : "2%" };
 
     const rise = (y: number) =>
         shouldReduceMotion
@@ -111,28 +165,21 @@ export default function Hero() {
               };
 
     return (
-        <section
-            className="
-                relative
-                flex
-                bg-[#171723]
-                h-[calc(100dvh-var(--header-height))]
-                min-h-125
-                w-full
-                items-end
-                justify-start
-                overflow-hidden
-                pl-22
-                max-mobile:pl-0
-            "
-        >
+        <section className="relative flex bg-[#171723] h-[calc(100dvh-var(--header-height))] min-h-125 w-full items-end justify-start overflow-hidden pl-22 max-mobile:pl-0 max-mobile:border-none border-b-2 border-slate-100/10">
             <div className="absolute inset-0 z-0" aria-hidden="true">
                 <AnimatePresence mode="sync">
                     <motion.img
-                        key={currentImage}
-                        src={currentImage}
+                        key={currentImage.src}
+                        src={currentImage.src}
                         alt={t("index.welcome.accessibility.heroImage")}
                         fetchPriority={isFirstPaint ? "high" : undefined}
+                        style={
+                            {
+                                "--pos": currentImage.position,
+                                "--pos-mobile": currentImage.mobilePosition,
+                                "--top-mobile": currentImage.mobileTop,
+                            } as MotionStyle
+                        }
                         initial={imageInitial}
                         animate={imageAnimate}
                         exit={{
@@ -152,14 +199,14 @@ export default function Hero() {
                                 ease: "linear",
                             },
                         }}
-                        className="absolute inset-0 h-full w-full object-cover object-[50%_15%] max-mobile:object-[65%_20%]"
+                        className="absolute inset-0 h-full w-full object-cover object-(--pos) max-mobile:object-(--pos-mobile) max-mobile:h-[120%] max-mobile:top-(--top-mobile)"
                     />
                 </AnimatePresence>
 
-                <div className="absolute inset-0 bg-linear-to-b from-black/0 from-0% to-[#171723] to-100%" />
+                <div className="absolute inset-0 bg-linear-to-bl max-mobile:bg-linear-to-b from-black/0 from-0% to-[#171723] to-100% max-mobile:from-20% max-mobile:via-[#171723]/80 max-mobile:via-60% max-mobile:to-90%" />
             </div>
 
-            <div className="relative z-10 flex flex-col items-start max-mobile:items-center gap-8 px-6 pb-42 max-mobile:pb-16 text-start max-mobile:text-center">
+            <div className="relative z-10 flex flex-col items-start max-mobile:items-center gap-8 max-mobile:gap-5 px-6 pb-42 max-mobile:pb-8 text-start max-mobile:text-center">
                 <motion.h1
                     {...rise(40)}
                     transition={{
@@ -189,11 +236,11 @@ export default function Hero() {
                     transition={{
                         duration: 0.7,
                     }}
-                    className="mt-4 rounded-full bg-pink-200 px-10 max-mobile:px-12 max-mobile:py-4 py-5 text-2xl max-mobile:text-lg font-semibold tracking-wide text-[#3B304E] transition-colors duration-500 hover:bg-pink-300 relative"
+                    className="mt-4 rounded-full bg-pink-200 px-10 max-mobile:px-12 max-mobile:py-4 py-5 text-2xl max-mobile:text-lg font-semibold tracking-wide text-[hsl(262,24%,25%)] transition-colors duration-500 hover:bg-pink-300 hover:text-[hsl(262,44%,25%)] relative"
                 >
                     <span
                         aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full bg-pink-400/20 blur-lg animate-pulse"
+                        className="absolute inset-0 -z-10 rounded-full bg-pink-400/40 blur-md animate-pulse"
                     />
                     {t("index.welcome.button")}
                 </motion.a>
