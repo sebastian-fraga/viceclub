@@ -4,15 +4,19 @@ import { colorGradient } from "@/components/maps/utils/colorGradient";
 import useT from "@/hooks/useT";
 import { preloadImage } from "@/lib/preloadImage";
 import { motion } from "framer-motion";
-import { divIcon } from "leaflet";
+import { divIcon, type LatLngTuple } from "leaflet";
 import { useMemo } from "react";
 import { createPortal } from "react-dom";
-import { Marker, Polyline } from "react-leaflet";
+import { Marker, Polyline, useMap } from "react-leaflet";
 
 const guidePointIconCache = new Map<string, ReturnType<typeof divIcon>>();
+const startPointIconCache = new Map<string, ReturnType<typeof divIcon>>();
 
-export const guidePointIcon = (color: string) => {
-    const cached = guidePointIconCache.get(color);
+const COMPLETED_STYLE = "opacity: 0.7; filter: grayscale(70%);";
+
+export const guidePointIcon = (color: string, isCompleted = false) => {
+    const key = `${color}-${isCompleted}`;
+    const cached = guidePointIconCache.get(key);
     if (cached) return cached;
 
     const icon = divIcon({
@@ -25,12 +29,58 @@ export const guidePointIcon = (color: string) => {
                 border: 2.5px solid #000000;
                 border-radius: 100%;
                 box-shadow: 0 0 5px rgba(0, 0, 0, 0.9), 0 0 8px ${color};
+                ${isCompleted ? COMPLETED_STYLE : ""}
             "></div>
         `,
         iconSize: [14, 14],
         iconAnchor: [7, 7],
     });
-    guidePointIconCache.set(color, icon);
+    guidePointIconCache.set(key, icon);
+    return icon;
+};
+
+export const startPointIcon = (
+    color: string,
+    angle: number,
+    isCompleted = false,
+) => {
+    const key = `${color}-${angle}-${isCompleted}`;
+    const cached = startPointIconCache.get(key);
+    if (cached) return cached;
+
+    const icon = divIcon({
+        className: "",
+        html: `
+            <div style="position: relative; width: 24px; height: 24px; ${isCompleted ? COMPLETED_STYLE : ""}">
+                <div class="animate-ping" style="
+                    position: absolute;
+                    inset: 0;
+                    border: 2px solid ${color};
+                    border-radius: 100%;
+                "></div>
+                <div style="
+                    position: relative;
+                    box-sizing: border-box;
+                    width: 24px;
+                    height: 24px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: ${colorGradient(color)};
+                    border: 2.5px solid #000000;
+                    border-radius: 100%;
+                    box-shadow: 0 0 5px rgba(0, 0, 0, 0.9), 0 0 10px ${color};
+                ">
+                    <svg width="10" height="10" viewBox="0 0 10 10" style="transform: rotate(${angle}deg);">
+                        <path d="M2.5 1 L9 5 L2.5 9 Z" fill="#ffffff" stroke="#000000" stroke-width="1" />
+                    </svg>
+                </div>
+            </div>
+        `,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+    });
+    startPointIconCache.set(key, icon);
     return icon;
 };
 
@@ -73,33 +123,62 @@ export default function AnimatedMarker({
     const currentScale = isSelected ? zoomScale * 1.25 : zoomScale;
 
     const t = useT();
+    const map = useMap();
+
+    const { guide } = collectible;
+    const markerPosition: LatLngTuple = [height - collectible.y, collectible.x];
+    const fromPosition: LatLngTuple | null = guide
+        ? [height - guide.fromY, guide.fromX]
+        : null;
+    const startPosition: LatLngTuple | null =
+        guide?.startX !== undefined && guide.startY !== undefined
+            ? [height - guide.startY, guide.startX]
+            : null;
+
+    let startAngle = 0;
+    if (startPosition) {
+        const from = map.project(startPosition, 0);
+        const to = map.project(markerPosition, 0);
+        startAngle = Math.round(
+            Math.atan2(to.y - from.y, to.x - from.x) * (180 / Math.PI),
+        );
+    }
 
     return (
         <>
-            {isSelected && collectible.guide && (
+            {isSelected && fromPosition && (
                 <>
                     <Polyline
-                        positions={[
-                            [
-                                height - collectible.guide.fromY,
-                                collectible.guide.fromX,
-                            ],
-                            [height - collectible.y, collectible.x],
-                        ]}
+                        className="guide-flow"
+                        positions={
+                            startPosition
+                                ? [startPosition, markerPosition, fromPosition]
+                                : [fromPosition, markerPosition]
+                        }
                         pathOptions={{
                             color: marker.color,
+                            opacity: isCompleted ? 0.5 : 0.9,
                             dashArray: "6, 8",
                             weight: 3,
-                            opacity: 0.9,
                         }}
                     />
 
+                    {startPosition && (
+                        <Marker
+                            position={startPosition}
+                            icon={startPointIcon(
+                                marker.color,
+                                startAngle,
+                                isCompleted,
+                            )}
+                            interactive={false}
+                            zIndexOffset={999}
+                        />
+                    )}
+
                     <Marker
-                        position={[
-                            height - collectible.guide.fromY,
-                            collectible.guide.fromX,
-                        ]}
-                        icon={guidePointIcon(marker.color)}
+                        position={fromPosition}
+                        icon={guidePointIcon(marker.color, isCompleted)}
                         interactive={false}
                         zIndexOffset={999}
                     />
@@ -107,7 +186,7 @@ export default function AnimatedMarker({
             )}
 
             <Marker
-                position={[height - collectible.y, collectible.x]}
+                position={markerPosition}
                 icon={customIcon}
                 zIndexOffset={isSelected ? 1000 : 0}
                 eventHandlers={{
