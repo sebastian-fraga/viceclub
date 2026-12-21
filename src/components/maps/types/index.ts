@@ -37,6 +37,8 @@ export interface CollectibleData {
 export type MapItemData = CollectibleData;
 
 export interface CollectibleGuide {
+    startX?: number;
+    startY?: number;
     fromX: number;
     fromY: number;
     label?: string;
