@@ -10,9 +10,8 @@ import { useEffect, useRef, useState } from "react";
 
 type HeroImage = {
     src: string;
-    position?: string; // object-position en desktop: "X Y"
-    mobilePosition?: string; // en mobile solo se nota la X
-    mobileTop?: string; // vertical en mobile: de "0%" a "-20%"
+    position?: string;
+    mobilePosition?: string;    mobileTop?: string;
 };
 
 const HERO_IMAGES: HeroImage[] = [
