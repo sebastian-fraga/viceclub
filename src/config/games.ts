@@ -8,10 +8,12 @@ import {
     IconHomeFilled,
     IconListCheck,
     IconMap,
+    IconMapFilled,
     IconPhoto,
     IconPhotoFilled,
     IconRadio,
     IconTool,
+    IconToolFilled,
     IconTrophy,
     IconTrophyFilled,
 } from "@tabler/icons-react";
@@ -53,6 +55,7 @@ export const SECTIONS_METADATA: Record<SectionId, SectionMeta> = {
     "herramientas-y-mods": {
         label: "sidebar.sections.mods",
         icon: IconTool,
+        activeIcon: IconToolFilled,
     },
     logros: {
         label: "sidebar.sections.achievements",
@@ -62,10 +65,13 @@ export const SECTIONS_METADATA: Record<SectionId, SectionMeta> = {
     mapa: {
         label: "sidebar.sections.map",
         icon: IconMap,
+        activeIcon: IconMapFilled,
     },
     radio: {
         label: "sidebar.sections.radio",
         icon: IconRadio,
+        // TODO: Check for filled icon availability
+        // activeIcon: IconRadioFilled
     },
     trucos: {
         label: "sidebar.sections.cheats",
@@ -87,7 +93,7 @@ export const UNFINISHED_SECTIONS: Partial<Record<GameId, SectionId[]>> = {
     VCS: [],
     IV: ["logros"],
     V: ["logros"],
-    VI: ["100", "herramientas-y-mods", "logros", "mapa", "trucos"]
+    VI: ["100", "herramientas-y-mods", "logros", "mapa", "trucos"],
 };
 
 export const gamesList: { id: GameId; name: string; fullName: string }[] = [
