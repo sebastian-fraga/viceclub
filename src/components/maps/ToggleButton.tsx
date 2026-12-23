@@ -30,9 +30,7 @@ export default function ToggleButton({
             aria-label={label}
             onClick={onClick}
             className={`grid shrink-0 cursor-pointer place-items-center transition duration-350 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white shadow-md ${
-                size === "sm"
-                    ? "size-7 rounded-lg"
-                    : "size-9 rounded-xl"
+                size === "sm" ? "size-7 rounded-full" : "size-9 rounded-md"
             } ${tone}`}
         >
             {children}
