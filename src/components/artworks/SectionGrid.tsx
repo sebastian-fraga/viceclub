@@ -118,11 +118,11 @@ export function SectionGrid({
     return (
         <section
             id={slug}
-            className="mx-auto w-full max-mobile:mt-20 first:mobile:mt-30 mobile:mt-50 flex max-w-430 flex-col scroll-mt-50"
+            className="mx-auto w-full max-mobile:mt-20 first:mobile:mt-20 mobile:mt-50 flex max-w-430 flex-col scroll-mt-50"
         >
-            <h3 className="mb-8 flex items-center justify-between gap-4 font-medium text-violet-200 max-mobile:max-w-120 max-mobile:text-2xl">
-                <div className="flex min-w-0 items-center gap-4 text-[40px] max-mobile:text-2xl group">
-                    <span className="min-w-0 truncate">{label}</span>
+            <h3 className="mb-8 flex items-center justify-between gap-4 font-medium text-violet-200 max-mobile:max-w-90 max-mobile:flex-col max-mobile:items-stretch">
+                <div className="group flex min-w-0 items-center gap-4 text-[40px] max-mobile:text-2xl text-balance">
+                    <span className="min-w-0 mobile:truncate">{label}</span>
 
                     <CountBadge count={images.length} />
 
@@ -141,7 +141,7 @@ export function SectionGrid({
                                 ? `Volver a ${label}🌴`
                                 : `Ver todos los ${images.length} elementos de ${label}🌴`
                         }
-                        className="flex h-7 shrink-0 items-center gap-2 text-lg text-violet-200 transition-colors duration-250 hover:text-yellow-100 max-mobile:text-sm"
+                        className="flex h-7 shrink-0 items-center justify-end gap-2 text-lg text-violet-200 transition-colors duration-250 hover:text-yellow-100 max-mobile:text-sm max-mobile:w-fit"
                     >
                         {showAll ? (
                             <>
