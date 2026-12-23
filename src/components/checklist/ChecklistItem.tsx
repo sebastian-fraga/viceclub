@@ -50,12 +50,12 @@ export function ChecklistItem({
     const ariaLabel = item.texts
         ? item.texts.map((e) => localizedText(e.text)).join(" / ")
         : item.text
-            ? localizedText(item.text)
-            : "";
+          ? localizedText(item.text)
+          : "";
 
     const mapUrl = item.mapSlug
         ? lp(
-              `/${game}/mapa?variant=${variantId}&type=${item.mapSlug}${
+              `/${game}/mapa?variant=${variantId.toUpperCase()}&type=${item.mapSlug}${
                   item.mapMarker ? `&marker=${item.mapMarker}` : ""
               }`,
           )
