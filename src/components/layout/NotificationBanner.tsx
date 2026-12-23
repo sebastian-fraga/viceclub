@@ -1,6 +1,10 @@
 import { sanityClient, urlFor } from "@/lib/app/sanityClient";
 import { PortableText } from "@portabletext/react";
-import { IconExternalLink, IconMessage, IconX } from "@tabler/icons-react";
+import {
+    IconExternalLink,
+    IconMessageFilled,
+    IconX,
+} from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -204,7 +208,7 @@ export default function NotificationBanner() {
                                     {banner.text[lang] ?? banner.text.es}
 
                                     {hasModal ? (
-                                        <IconMessage
+                                        <IconMessageFilled
                                             size={20}
                                             className="inline-block ml-2 align-[-0.15em] max-mobile:size-4 max-mobile:ml-1"
                                             aria-hidden="true"
