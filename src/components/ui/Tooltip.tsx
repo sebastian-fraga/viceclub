@@ -1,3 +1,6 @@
+import { useClickOutside } from "@/hooks/useClickOutside";
+import { useEscapeKey } from "@/hooks/useEscapeKey";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { AnimatePresence, motion } from "framer-motion";
 import {
     useCallback,
@@ -7,12 +10,9 @@ import {
     useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { useClickOutside } from "@/hooks/useClickOutside";
-import { useEscapeKey } from "@/hooks/useEscapeKey";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 interface TooltipProps {
-    label: string;
+    label: string | React.ReactNode;
     position?: "top" | "bottom" | "left" | "right";
     mobilePosition?: "top" | "bottom" | "left" | "right";
     disabled?: boolean;
@@ -248,7 +248,7 @@ export function Tooltip({
                                 transformTemplate={(_, generatedTransform) =>
                                     `${anchorTransform} ${generatedTransform}`
                                 }
-                                className="pointer-events-none z-15000 w-fit text-center whitespace-normal bg-linear-90 from-slate-950 to-slate-950/70 backdrop-blur-md px-4 rounded-xs py-1.5 text-sm font-bold border border-black text-white drop-shadow-2xl drop-shadow-white/10"
+                                className="pointer-events-none max-w-120 z-15000 text-center text-balance whitespace-normal bg-linear-90 from-slate-950 to-slate-950/70 backdrop-blur-md rounded-xs px-4 py-1.5 text-white text-sm/6 font-thin border border-black  drop-shadow-2xl drop-shadow-white/10"
                             >
                                 {label}
                             </motion.div>
