@@ -93,6 +93,8 @@ export default function GameMapCanvas({
         focusTarget,
         handleToggleType,
         handleSetTypesHidden,
+        handleFocusType,
+        focusedType,
         visibleData,
     } = useMapSelection({ data, gameId, height });
 
@@ -309,6 +311,8 @@ export default function GameMapCanvas({
                         hiddenTypes={hiddenTypes}
                         onToggleType={handleToggleType}
                         onSetTypesHidden={handleSetTypesHidden}
+                        onFocusType={handleFocusType}
+                        focusedType={focusedType}
                         onSetCompleted={setCompleted}
                         theme={theme}
                     />

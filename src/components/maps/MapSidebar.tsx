@@ -26,6 +26,8 @@ interface MapSidebarProps {
     onSetTypesHidden: (types: string[], hidden: boolean) => void;
     onSetCompleted: (ids: string[], completed: boolean) => void;
     theme: GameTheme;
+    onFocusType: (type: string) => void;
+    focusedType: string | null;
 }
 
 export default function MapSidebar({
@@ -37,6 +39,8 @@ export default function MapSidebar({
     onSetTypesHidden,
     onSetCompleted,
     theme,
+    onFocusType,
+    focusedType,
 }: MapSidebarProps) {
     const markers = MAP_MARKERS[gameId as keyof typeof MAP_MARKERS];
 
@@ -85,7 +89,7 @@ export default function MapSidebar({
     return (
         <>
             <aside
-                className="mr-auto ml-4 h-full w-full max-w-160 min-h-0 max-h-full overflow-y-auto scroll-map rounded-4xl text-white max-mobile:hidden"
+                className="mr-auto ml-6 pr-2 h-full w-full max-w-160 min-h-0 max-h-full overflow-y-auto scroll-map rounded-4xl text-white max-mobile:hidden"
                 data-lenis-prevent
             >
                 {sections.map((section) => {
@@ -110,6 +114,8 @@ export default function MapSidebar({
                             />
 
                             <SectionContent
+                                onFocusType={onFocusType}
+                                focusedType={focusedType}
                                 section={section}
                                 isCollapsed={isCollapsed}
                                 markers={markers}
@@ -230,6 +236,12 @@ export default function MapSidebar({
                                                         />
 
                                                         <SectionContent
+                                                            onFocusType={
+                                                                onFocusType
+                                                            }
+                                                            focusedType={
+                                                                focusedType
+                                                            }
                                                             section={section}
                                                             isCollapsed={
                                                                 isCollapsed
