@@ -120,7 +120,7 @@ export function SectionGrid({
             id={slug}
             className="mx-auto w-full max-mobile:mt-20 first:mobile:mt-20 mobile:mt-50 flex max-w-430 flex-col scroll-mt-50"
         >
-            <h3 className="mb-8 flex items-center justify-between gap-4 font-medium text-violet-200 max-mobile:max-w-90 max-mobile:flex-col max-mobile:items-stretch">
+            <h3 className="mb-8 flex items-center justify-between gap-4 font-medium text-violet-200 max-mobile:max-w-full max-mobile:flex-col max-mobile:items-stretch">
                 <div className="group flex min-w-0 items-center gap-4 text-[40px] max-mobile:text-2xl text-balance">
                     <span className="min-w-0 mobile:truncate">{label}</span>
 
