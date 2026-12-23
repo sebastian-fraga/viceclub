@@ -49,6 +49,28 @@ export default defineType({
     }),
 
     defineField({
+      name: 'modalBlocks',
+      title: 'Contenido del modal',
+      type: 'array',
+      of: [
+        {
+          type: 'object',
+          name: 'modalBlock',
+          title: 'Bloque',
+          fields: ['es', 'en', 'fr', 'pt'].map((lang) =>
+            defineField({
+              name: lang,
+              title: lang.toUpperCase(),
+              type: 'array',
+              of: [{type: 'block'}],
+            }),
+          ),
+          preview: {prepare: () => ({title: 'Bloque de texto'})},
+        },
+      ],
+    }),
+
+    defineField({
       name: 'image',
       title: 'Image',
       type: 'image',
