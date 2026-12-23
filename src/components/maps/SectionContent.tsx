@@ -11,6 +11,7 @@ import { Tooltip } from "@/components/ui/Tooltip";
 import useT from "@/hooks/useT";
 import { IconCheck, IconEye, IconEyeOff } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Trans } from "react-i18next";
 
 export type { SectionData } from "@/components/maps/utils/sectionUtils";
 
@@ -22,6 +23,8 @@ interface SectionContentProps {
     hiddenTypes: Set<string>;
     onToggleType: (type: string) => void;
     onSetCompleted: (ids: string[], completed: boolean) => void;
+    onFocusType: (type: string) => void;
+    focusedType: string | null;
 }
 
 export default function SectionContent({
@@ -32,6 +35,8 @@ export default function SectionContent({
     hiddenTypes,
     onToggleType,
     onSetCompleted,
+    onFocusType,
+    focusedType,
 }: SectionContentProps) {
     const i18n = useT();
 
@@ -96,40 +101,89 @@ export default function SectionContent({
                                             }`}
                                         >
                                             <div
-                                                className={`flex min-w-0 flex-1 items-center gap-3.5 transition ${
+                                                className={`flex min-w-0 flex-1 items-center gap-4 transition ${
                                                     isHidden
                                                         ? "opacity-40 grayscale-70"
                                                         : "opacity-100"
                                                 }`}
                                             >
-                                                <img
-                                                    src={marker.icon}
-                                                    alt={i18n(
-                                                        "maps.accessibility.collectibleImage",
-                                                    )}
-                                                    className="h-12 w-12 shrink-0 rounded-lg object-contain p-1"
-                                                    style={{
-                                                        background:
-                                                            colorGradient(
-                                                                meta.color,
-                                                            ),
-                                                        boxShadow: `0 0 2px ${meta.color}`,
-                                                        border: "1.5px solid",
-                                                        borderColor: `color-mix(in srgb, ${meta.color} 5%, black)`,
-                                                    }}
-                                                />
+                                                <Tooltip
+                                                    label={
+                                                        focusedType === type ? (
+                                                            i18n(
+                                                                "maps.sidebar.buttons.undoFilter",
+                                                            )
+                                                        ) : (
+                                                            <Trans
+                                                                i18nKey={
+                                                                    items.length >
+                                                                    1
+                                                                        ? "maps.sidebar.buttons.showOnlyMarkers"
+                                                                        : "maps.sidebar.buttons.showOnlyMarker"
+                                                                }
+                                                                values={{
+                                                                    name,
+                                                                }}
+                                                                components={{
+                                                                    bold: (
+                                                                        <strong className="font-black" />
+                                                                    ),
+                                                                }}
+                                                            />
+                                                        )
+                                                    }
+                                                    position="bottom"
+                                                >
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            onFocusType(type)
+                                                        }
+                                                        aria-label={i18n(
+                                                            "maps.accessibility.collectibleImage",
+                                                        )}
+                                                        aria-pressed={
+                                                            focusedType === type
+                                                        }
+                                                        className="shrink-0 cursor-pointer rounded-lg transition-transform hover:scale-105 active:scale-95 outline-2 outline-offset-2"
+                                                        style={{
+                                                            outlineColor:
+                                                                focusedType ===
+                                                                type
+                                                                    ? meta.color
+                                                                    : "transparent",
+                                                        }}
+                                                    >
+                                                        <img
+                                                            src={marker.icon}
+                                                            alt={i18n(
+                                                                "maps.accessibility.collectibleImage",
+                                                            )}
+                                                            className="h-12 w-12 rounded-lg object-contain p-1"
+                                                            style={{
+                                                                background:
+                                                                    colorGradient(
+                                                                        meta.color,
+                                                                    ),
+                                                                boxShadow: `0 0 2px ${meta.color}`,
+                                                                border: "1.5px solid",
+                                                                borderColor: `color-mix(in srgb, ${meta.color} 5%, black)`,
+                                                            }}
+                                                        />
+                                                    </button>
+                                                </Tooltip>
 
                                                 <div className="min-w-0 flex-1">
                                                     <div className="flex items-center justify-between gap-2">
-                                                        <span className="block truncate font-bold text-base text-white/90">
+                                                        <span className="block font-bold text-base text-white/90">
                                                             {name}
                                                         </span>
 
                                                         <div
-                                                            className={`flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 font-body-condensed text-xs ${
+                                                            className={`flex shrink-0 items-center gap-1 rounded-full ml-0.5 px-5 py-1.5 text-xs ${
                                                                 isComplete
                                                                     ? "bg-(--game-accent)/20"
-                                                                    : "bg-white/5"
+                                                                    : "bg-white/10"
                                                             }`}
                                                         >
                                                             <span
@@ -137,7 +191,7 @@ export default function SectionContent({
                                                                     completedCount >
                                                                     0
                                                                         ? "font-bold text-white"
-                                                                        : "text-white/70"
+                                                                        : "text-white/90"
                                                                 }
                                                             >
                                                                 {completedCount}
