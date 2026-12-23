@@ -41,7 +41,6 @@ function SidebarGameButton({
                 )}
             >
                 <span className="relative grid place-items-center w-12 h-12 shrink-0">
-                    {/* Halo detrás del logo */}
                     <span
                         aria-hidden="true"
                         className={clsx(

@@ -55,13 +55,11 @@ function SidebarGameSections({
                             ? (meta.activeIcon ?? meta.icon)
                             : meta.icon;
 
-                        // Clases compartidas entre el item activo y el link
                         const itemClass = clsx(
                             "group flex items-center gap-2 max-mobile:gap-3 rounded-full px-2 py-1.5 max-mobile:p-3 w-full",
                             showLabels ? "justify-start" : "justify-center",
                         );
 
-                        // Contenido compartido: icono + texto
                         const content = (
                             <>
                                 <Icon
