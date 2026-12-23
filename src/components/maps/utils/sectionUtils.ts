@@ -1,8 +1,9 @@
 import type { CollectibleData } from "@/components/maps/types";
 import type { MapCategory } from "@/components/maps/types/categories";
+import { MARKER_COLORS } from "@/data/maps/markers/markerColors";
 
 export interface TypeMeta {
-    color: string;
+    color: keyof typeof MARKER_COLORS;
     label: string;
 }
 

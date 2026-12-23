@@ -1,7 +1,9 @@
+import type { MARKER_COLORS } from "@/data/maps/markers/markerColors";
+
 export interface MapMarker {
     category: MapCategory;
     icon: string;
-    color: string;
+    color: keyof typeof MARKER_COLORS;
     label: string;
     singularLabel?: string;
 }
