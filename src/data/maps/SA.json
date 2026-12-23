@@ -767,163 +767,298 @@
                 "id": "1",
                 "x": 5590,
                 "y": 436,
-                "guide": { "fromX": 5591, "fromY": 382 }
+                "guide": {
+                    "startX": 5590,
+                    "startY": 510,
+                    "fromX": 5590,
+                    "fromY": 365
+                }
             },
             {
                 "id": "2",
                 "x": 5377,
-                "y": 427,
-                "guide": { "fromX": 5378, "fromY": 365 }
+                "y": 391,
+                "guide": {
+                    "startX": 5377,
+                    "startY": 449,
+                    "fromX": 5377,
+                    "fromY": 345
+                }
             },
             {
                 "id": "3",
-                "x": 5378,
-                "y": 521,
-                "guide": { "fromX": 5373, "fromY": 582 }
+                "x": 5377,
+                "y": 532,
+                "guide": {
+                    "startX": 5377,
+                    "startY": 449,
+                    "fromX": 5377,
+                    "fromY": 588
+                }
             },
             {
                 "id": "4",
-                "x": 5194,
-                "y": 326,
-                "guide": { "fromX": 5124, "fromY": 325 }
+                "x": 5181,
+                "y": 325,
+                "guide": {
+                    "startX": 5282,
+                    "startY": 382,
+                    "fromX": 5124,
+                    "fromY": 325
+                }
             },
             {
                 "id": "5",
                 "x": 4953,
                 "y": 495,
-                "guide": { "fromX": 5039, "fromY": 494 }
+                "guide": {
+                    "startX": 4813,
+                    "startY": 495,
+                    "fromX": 5039,
+                    "fromY": 495
+                }
             },
             {
                 "id": "6",
-                "x": 4948,
+                "x": 4950,
                 "y": 609,
-                "guide": { "fromX": 4950, "fromY": 647 }
+                "guide": {
+                    "startX": 4950,
+                    "startY": 539,
+                    "fromX": 4950,
+                    "fromY": 659
+                }
             },
             {
                 "id": "7",
                 "x": 5452,
                 "y": 864,
-                "guide": { "fromX": 5487, "fromY": 821 }
+                "guide": {
+                    "startX": 5409,
+                    "startY": 922,
+                    "fromX": 5487,
+                    "fromY": 821
+                }
             },
             {
                 "id": "8",
                 "x": 5772,
-                "y": 902,
-                "guide": { "fromX": 5720, "fromY": 899 }
+                "y": 907,
+                "guide": {
+                    "startX": 5836,
+                    "startY": 912,
+                    "fromX": 5720,
+                    "fromY": 907
+                }
             },
             {
                 "id": "9",
-                "x": 5962,
-                "y": 1438,
-                "guide": { "fromX": 5929, "fromY": 1452 }
+                "x": 5966,
+                "y": 1446,
+                "guide": {
+                    "startX": 6047,
+                    "startY": 1415,
+                    "fromX": 5916,
+                    "fromY": 1464
+                }
             },
             {
                 "id": "10",
-                "x": 5497,
-                "y": 1777,
-                "guide": { "fromX": 5430, "fromY": 1775 }
+                "x": 5490,
+                "y": 1773,
+                "guide": {
+                    "startX": 5645,
+                    "startY": 1773,
+                    "fromX": 5410,
+                    "fromY": 1773
+                }
             },
             {
                 "id": "11",
-                "x": 5400,
-                "y": 1656,
-                "guide": { "fromX": 5401, "fromY": 1724 }
+                "x": 5403,
+                "y": 1662,
+                "guide": {
+                    "startX": 5403,
+                    "startY": 1609,
+                    "fromX": 5403,
+                    "fromY": 1735
+                }
             },
             {
                 "id": "12",
-                "x": 5466,
-                "y": 1518,
-                "guide": { "fromX": 5414, "fromY": 1518 }
+                "x": 5460,
+                "y": 1530,
+                "guide": {
+                    "startX": 5498,
+                    "startY": 1511,
+                    "fromX": 5414,
+                    "fromY": 1530
+                }
             },
             {
                 "id": "13",
-                "x": 5335,
-                "y": 1179,
-                "guide": { "fromX": 5336, "fromY": 1132 }
+                "x": 5332,
+                "y": 1195,
+                "guide": {
+                    "startX": 5332,
+                    "startY": 1261,
+                    "fromX": 5332,
+                    "fromY": 1132
+                }
             },
             {
                 "id": "14",
-                "x": 5044,
+                "x": 5049,
                 "y": 1053,
-                "guide": { "fromX": 5102, "fromY": 1050 }
+                "guide": {
+                    "startX": 4801,
+                    "startY": 1065,
+                    "fromX": 5102,
+                    "fromY": 1050
+                }
             },
             {
                 "id": "15",
                 "x": 4280,
-                "y": 1323,
-                "guide": { "fromX": 4281, "fromY": 1393 }
+                "y": 1327,
+                "guide": {
+                    "startX": 4280,
+                    "startY": 1160,
+                    "fromX": 4280,
+                    "fromY": 1413
+                }
             },
             {
                 "id": "16",
-                "x": 3663,
-                "y": 1256,
-                "guide": { "fromX": 3717, "fromY": 1241 }
+                "x": 3653,
+                "y": 1259,
+                "guide": {
+                    "startX": 3549,
+                    "startY": 1271,
+                    "fromX": 3732,
+                    "fromY": 1238
+                }
             },
             {
                 "id": "17",
-                "x": 3418,
-                "y": 1373,
-                "guide": { "fromX": 3448, "fromY": 1333 }
+                "x": 3429,
+                "y": 1369,
+                "guide": {
+                    "startX": 3391,
+                    "startY": 1431,
+                    "fromX": 3448,
+                    "fromY": 1333
+                }
             },
             {
                 "id": "18",
-                "x": 3869,
-                "y": 1888,
-                "guide": { "fromX": 3774, "fromY": 1890 }
+                "x": 3853,
+                "y": 1902,
+                "guide": {
+                    "startX": 3910,
+                    "startY": 1893,
+                    "fromX": 3797,
+                    "fromY": 1926
+                }
             },
             {
                 "id": "19",
-                "x": 4093,
-                "y": 1755,
-                "guide": { "fromX": 4152, "fromY": 1756 }
+                "x": 4102,
+                "y": 1763,
+                "guide": {
+                    "startX": 4030,
+                    "startY": 1763,
+                    "fromX": 4159,
+                    "fromY": 1763
+                }
             },
             {
                 "id": "20",
-                "x": 4490,
-                "y": 1547,
-                "guide": { "fromX": 4507, "fromY": 1595 }
+                "x": 4497,
+                "y": 1570,
+                "guide": {
+                    "startX": 4475,
+                    "startY": 1492,
+                    "fromX": 4509,
+                    "fromY": 1608
+                }
             },
             {
                 "id": "21",
-                "x": 4740,
-                "y": 1893,
-                "guide": { "fromX": 4745, "fromY": 1961 }
+                "x": 4732,
+                "y": 1900,
+                "guide": {
+                    "startX": 4724,
+                    "startY": 1832,
+                    "fromX": 4744,
+                    "fromY": 1980
+                }
             },
             {
                 "id": "22",
                 "x": 4796,
                 "y": 2089,
-                "guide": { "fromX": 4789, "fromY": 2044 }
+                "guide": {
+                    "startX": 4804,
+                    "startY": 2142,
+                    "fromX": 4785,
+                    "fromY": 2024
+                }
             },
             {
                 "id": "23",
                 "x": 4769,
                 "y": 2055,
-                "guide": { "fromX": 4797, "fromY": 2008 }
+                "guide": {
+                    "startX": 4730,
+                    "startY": 2115,
+                    "fromX": 4797,
+                    "fromY": 2008
+                }
             },
             {
                 "id": "24",
-                "x": 5849,
-                "y": 1850,
-                "guide": { "fromX": 5962, "fromY": 1850 }
+                "x": 5903,
+                "y": 1855,
+                "guide": {
+                    "startX": 5759,
+                    "startY": 1855,
+                    "fromX": 6010,
+                    "fromY": 1855
+                }
             },
             {
                 "id": "25",
-                "x": 5192,
-                "y": 3176,
-                "guide": { "fromX": 5268, "fromY": 3165 }
+                "x": 5222,
+                "y": 3171,
+                "guide": {
+                    "startX": 5191,
+                    "startY": 3174,
+                    "fromX": 5268,
+                    "fromY": 3167
+                }
             },
             {
                 "id": "26",
-                "x": 5268,
-                "y": 3165,
-                "guide": { "fromX": 5192, "fromY": 3176 }
+                "x": 5253,
+                "y": 3168,
+                "guide": {
+                    "startX": 5310,
+                    "startY": 3163,
+                    "fromX": 5210,
+                    "fromY": 3173
+                }
             },
             {
                 "id": "27",
-                "x": 4740,
-                "y": 3383,
-                "guide": { "fromX": 4625, "fromY": 3417 }
+                "x": 4700,
+                "y": 3395,
+                "guide": {
+                    "startX": 4864,
+                    "startY": 3348,
+                    "fromX": 4611,
+                    "fromY": 3418
+                }
             },
             {
                 "id": "28",

@@ -29,7 +29,7 @@ export default function SettingsNav({ sections, activeId, onSelect }: Props) {
     return (
         <nav
             aria-label={t("settings.title")}
-            className="flex flex-1 flex-col gap-1 max-mobile:flex-none max-mobile:flex-row max-mobile:overflow-x-auto"
+            className="flex flex-1 flex-col gap-1 max-mobile:flex-none max-mobile:flex-row max-mobile:overflow-x-auto max-mobile:pb-1 scroll-settings"
         >
             {orderedSections.map((section) => {
                 const Icon = section.icon;
