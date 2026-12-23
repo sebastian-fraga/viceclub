@@ -4,7 +4,7 @@ export const LCS_MARKERS = {
     hiddenPackages_LCS: {
         category: "collectibles",
         icon: "/assets/images/maps/LCS/icons/hiddenPackage.webp",
-        color: MARKER_COLORS.green,
+        color: MARKER_COLORS.yellow,
         label: "maps.markers.collectibles.common.hiddenPackages",
         singularLabel: "maps.markers.collectibles.common.hiddenPackage",
     },
@@ -31,7 +31,7 @@ export const LCS_MARKERS = {
     pizzaBoy_LCS: {
         category: "sideMissions",
         icon: "/assets/images/maps/common/pizzaBoy.webp",
-        color: MARKER_COLORS.amber,
+        color: MARKER_COLORS.red,
         label: "maps.markers.sideMissions.common.pizzaBoy",
     },
     seeTheSightBeforeYouFlight: {
@@ -74,7 +74,7 @@ export const LCS_MARKERS = {
     rcMission_LCS: {
         category: "sideMissions",
         icon: "/assets/images/maps/common/rc.webp",
-        color: MARKER_COLORS.yellow,
+        color: MARKER_COLORS.teal,
         label: "maps.markers.sideMissions.common.rcMissions",
         singularLabel: "maps.markers.sideMissions.vc.rcMission",
     },
