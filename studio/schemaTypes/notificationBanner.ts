@@ -55,6 +55,35 @@ export default defineType({
     }),
 
     defineField({
+      name: 'gradient',
+      title: 'Color del degradado',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Violeta', value: 'violet'},
+          {title: 'Naranja', value: 'orange'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'violet',
+    }),
+
+    defineField({
+      name: 'textColor',
+      title: 'Color del texto',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Blanco', value: 'white'},
+          {title: 'Negro', value: 'black'},
+          {title: 'Violeta', value: 'violet'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'white',
+    }),
+
+    defineField({
       name: 'startDate',
       title: 'Start date',
       type: 'datetime',

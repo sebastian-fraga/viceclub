@@ -17,21 +17,19 @@ interface BannerData {
     image?: any;
     startDate?: string;
     endDate?: string;
+    gradient?: keyof typeof GRADIENTS;
+    textColor?: keyof typeof TEXT_COLORS;
 }
 
 const backgroundStyles =
     "absolute w-1/4 max-mobile:w-16 h-full bg-no-repeat bg-cover";
 
+const BANNER_FIELDS = `
+    _id, active, text, link, image, startDate, endDate, gradient, textColor
+`;
+
 const bannerQuery = `
-    *[_type == "notificationBanner" && active == true][0]{
-        _id,
-        active,
-        text,
-        link,
-        image,
-        startDate,
-        endDate
-    }
+    *[_type == "notificationBanner" && active == true][0]{ ${BANNER_FIELDS} }
 `;
 
 const STORAGE_KEY = "notification-banner-dismissed";
@@ -40,6 +38,23 @@ const BANNER_HEIGHT_PX = "60px";
 const BANNER_TRANSITION = {
     duration: 0.7,
     ease: [0.4, 0, 0.2, 1] as [number, number, number, number],
+};
+
+const GRADIENTS = {
+    violet: {
+        bg: "from-[#907FC1] via-[#b684cf] to-[#907FC1]",
+        glow: "bg-[#cc98e2]",
+    },
+    orange: {
+        bg: "from-[#AD7CB0] via-[#EEBFAE] to-[#AD7CB0]",
+        glow: "bg-[#EEBFAE]",
+    },
+};
+
+const TEXT_COLORS = {
+    white: "text-white",
+    black: "text-gray-900",
+    violet: "text-[#583660]",
 };
 
 export default function NotificationBanner() {
@@ -56,13 +71,25 @@ export default function NotificationBanner() {
     }, [dismissed]);
 
     useEffect(() => {
-        sanityClient
-            .fetch<BannerData | null>(bannerQuery)
+        const previewId = new URLSearchParams(window.location.search).get(
+            "banner",
+        );
+
+        const request = previewId
+            ? sanityClient.fetch<BannerData | null>(
+                  `*[_type == "notificationBanner" && _id == $previewId][0]{ ${BANNER_FIELDS} }`,
+                  { previewId },
+              )
+            : sanityClient.fetch<BannerData | null>(bannerQuery);
+
+        request
             .then((data) => {
                 if (!data) return;
 
-                const dismissedId = localStorage.getItem(STORAGE_KEY);
-                if (dismissedId === data._id) {
+                if (
+                    !previewId &&
+                    localStorage.getItem(STORAGE_KEY) === data._id
+                ) {
                     setDismissed(true);
                     return;
                 }
@@ -120,6 +147,10 @@ export default function NotificationBanner() {
 
     if (loading || !banner) return null;
 
+    const colors = GRADIENTS[banner.gradient ?? "violet"] ?? GRADIENTS.violet;
+    const textColor =
+        TEXT_COLORS[banner.textColor ?? "white"] ?? TEXT_COLORS.white;
+
     return (
         <AnimatePresence mode="wait">
             {visible && !dismissed && (
@@ -132,9 +163,7 @@ export default function NotificationBanner() {
                         height: BANNER_HEIGHT_PX,
                         willChange: "transform",
                     }}
-                    className={`group z-50 bg-linear-90 from-[#907FC1] via-[#b684cf] to-[#907FC1] w-full fixed top-0 left-0 right-0 flex justify-center items-center
-                            ${banner.link ? "cursor-pointer" : "cursor-default"}
-                            `}
+                    className={`group z-50 bg-linear-90 ${colors.bg} w-full fixed top-0 left-0 right-0 flex justify-center items-center ${banner.link ? "cursor-pointer" : "cursor-default"}`}
                     href={banner.link ?? undefined}
                     aria-disabled={!banner.link}
                     onClick={(e) => {
@@ -144,14 +173,18 @@ export default function NotificationBanner() {
                     }}
                 >
                     <div className="relative w-full h-full flex justify-center items-center overflow-hidden">
-                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-full bg-[#cc98e2] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-600 z-10 pointer-events-none" />
+                        <div
+                            className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-full ${colors.glow} blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-600 z-10 pointer-events-none`}
+                        />
 
                         <div
                             className={`${backgroundStyles} left-0 bg-[url(/assets/images/app/banner_notif.svg)] z-20`}
                             style={{ backgroundPosition: "100% center" }}
                         />
 
-                        <div className="relative z-30 flex items-center justify-center text-base max-mobile:text-xs font-semibold text-white transition tracking-widest max-mobile:tracking-normal duration-500 gap-3 max-mobile:gap-2 group-hover:scale-102 max-mobile:px-14 max-mobile:max-w-full max-mobile:min-w-0">
+                        <div
+                            className={`relative z-30 flex items-center justify-center text-[20px] max-mobile:text-xs font-black ${textColor} transition tracking-[3px] max-mobile:tracking-normal duration-500 gap-3 max-mobile:gap-2 group-hover:scale-102 max-mobile:px-14 max-mobile:max-w-full max-mobile:min-w-0`}
+                        >
                             {banner.image && (
                                 <img
                                     src={urlFor(banner.image)
@@ -162,7 +195,7 @@ export default function NotificationBanner() {
                                     className="w-12 max-mobile:w-7 h-full max-mobile:h-7 object-cover z-0 pointer-events-none shrink-0"
                                 />
                             )}
-                            <span className="max-mobile:leading-tight max-mobile:line-clamp-2 max-mobile:text-center max-mobile:text-base">
+                            <span className="max-mobile:leading-tight  max-mobile:line-clamp-2 max-mobile:text-center max-mobile:text-base">
                                 {banner.text[
                                     i18n.language as keyof typeof banner.text
                                 ] ?? banner.text.es}
