@@ -1276,6 +1276,11 @@ export default {
                 hideFromMap: "Ocultar del mapa",
                 markAsCompleted: "Marcar como completado",
                 markAsIncomplete: "Marcar como no completado",
+                undoFilter: "Quitar filtro",
+                showOnlyMarker:
+                    "Mostrar solamente el marcador de <bold>{{name}}</bold>",
+                showOnlyMarkers:
+                    "Mostrar solamente los marcadores de <bold>{{name}}</bold>",
             },
         },
     },
