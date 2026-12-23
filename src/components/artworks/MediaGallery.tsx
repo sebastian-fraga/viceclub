@@ -141,7 +141,7 @@ export function MediaGallery({
                     duration: 0.6,
                     ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`mx-auto w-full max-w-430 max-mobile:px-4 ${
+                className={`mx-auto w-full max-w-430 px-4 sm:px-6 lg:px-8 ${
                     sectionSlug ? "mt-0" : "mt-30 max-mobile:mt-0"
                 }`}
             >
