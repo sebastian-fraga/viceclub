@@ -8,6 +8,11 @@ interface UseMapSelectionParams {
     height: number;
 }
 
+interface PreviousSelection {
+    hiddenTypes: Set<string>;
+    isolated: boolean;
+}
+
 const getHiddenKey = (gameId: string) => `hidden_types_${gameId}`;
 
 function loadHiddenTypes(gameId: string): Set<string> {
@@ -26,8 +31,22 @@ function persistHiddenTypes(gameId: string, types: Set<string>) {
             JSON.stringify(Array.from(types)),
         );
     } catch {
-        // localStorage access denied: function works but it's non-persistent 
+        // localStorage access denied
     }
+}
+
+function updateMapUrl(type: string | null) {
+    const url = new URL(window.location.href);
+
+    if (type) {
+        url.searchParams.set("type", type);
+    } else {
+        url.searchParams.delete("type");
+    }
+
+    url.searchParams.delete("marker");
+
+    window.history.replaceState({}, "", url);
 }
 
 export function useMapSelection({
@@ -65,6 +84,54 @@ export function useMapSelection({
     const [isolated, setIsolated] = useState<boolean>(() =>
         Boolean(markerParam),
     );
+
+    const [focusedType, setFocusedType] = useState<string | null>(() => {
+        if (typeof window === "undefined") return null;
+
+        const typeParam = new URLSearchParams(window.location.search).get(
+            "type",
+        );
+
+        if (!typeParam) return null;
+
+        const allTypes = Object.values(data).flatMap((typesRecord) =>
+            typesRecord ? Object.keys(typesRecord) : [],
+        );
+
+        return (
+            allTypes.find(
+                (type) =>
+                    type === typeParam || type === `${typeParam}_${gameId}`,
+            ) ?? null
+        );
+    });
+
+    const [previousSelection, setPreviousSelection] =
+        useState<PreviousSelection | null>(() => {
+            if (typeof window === "undefined") return null;
+
+            const typeParam = new URLSearchParams(window.location.search).get(
+                "type",
+            );
+
+            if (!typeParam) return null;
+
+            const allTypes = Object.values(data).flatMap((typesRecord) =>
+                typesRecord ? Object.keys(typesRecord) : [],
+            );
+
+            const targetType = allTypes.find(
+                (type) =>
+                    type === typeParam || type === `${typeParam}_${gameId}`,
+            );
+
+            if (!targetType) return null;
+
+            return {
+                hiddenTypes: loadHiddenTypes(gameId),
+                isolated: false,
+            };
+        });
 
     const selectedMarker = useMemo(() => {
         if (!markerParam) return null;
@@ -120,42 +187,71 @@ export function useMapSelection({
         ];
     }, [selectedCollectible, height]);
 
-    const handleToggleType = (type: string) => {
+    const handleFocusType = (type: string) => {
+        if (focusedType === type && previousSelection) {
+            setHiddenTypes(previousSelection.hiddenTypes);
+            setIsolated(previousSelection.isolated);
+            setFocusedType(null);
+            setPreviousSelection(null);
+
+            updateMapUrl(null);
+            return;
+        }
+
+        if (!previousSelection) {
+            setPreviousSelection({
+                hiddenTypes: new Set(hiddenTypes),
+                isolated,
+            });
+        }
+
+        const allTypes = Object.values(data).flatMap((typesRecord) =>
+            typesRecord ? Object.keys(typesRecord) : [],
+        );
+
+        setFocusedType(type);
         setIsolated(false);
+        setHiddenTypes(new Set(allTypes.filter((item) => item !== type)));
 
-        setHiddenTypes((prev) => {
-            const next = new Set(prev);
+        updateMapUrl(type.replace(`_${gameId}`, ""));
+    };
 
-            if (next.has(type)) {
-                next.delete(type);
-            } else {
-                next.add(type);
-            }
+    const handleToggleType = (type: string) => {
+        const next = new Set(hiddenTypes);
 
-            persistHiddenTypes(gameId, next);
+        if (next.has(type)) {
+            next.delete(type);
+        } else {
+            next.add(type);
+        }
 
-            return next;
-        });
+        setFocusedType(null);
+        setPreviousSelection(null);
+        setIsolated(false);
+        setHiddenTypes(next);
+
+        persistHiddenTypes(gameId, next);
+        updateMapUrl(null);
     };
 
     const handleSetTypesHidden = (types: string[], hidden: boolean) => {
-        setIsolated(false);
+        const next = new Set(hiddenTypes);
 
-        setHiddenTypes((prev) => {
-            const next = new Set(prev);
-
-            for (const type of types) {
-                if (hidden) {
-                    next.add(type);
-                } else {
-                    next.delete(type);
-                }
+        for (const type of types) {
+            if (hidden) {
+                next.add(type);
+            } else {
+                next.delete(type);
             }
+        }
 
-            persistHiddenTypes(gameId, next);
+        setFocusedType(null);
+        setPreviousSelection(null);
+        setIsolated(false);
+        setHiddenTypes(next);
 
-            return next;
-        });
+        persistHiddenTypes(gameId, next);
+        updateMapUrl(null);
     };
 
     const visibleData = useMemo(() => {
@@ -207,6 +303,8 @@ export function useMapSelection({
         focusTarget,
         handleToggleType,
         handleSetTypesHidden,
+        handleFocusType,
+        focusedType,
         visibleData,
         markerParam,
     };
