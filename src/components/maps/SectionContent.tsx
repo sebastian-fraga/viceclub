@@ -94,11 +94,16 @@ export default function SectionContent({
                                         )}
 
                                         <div
-                                            className={`relative flex items-center gap-3 rounded-2xl px-3 pt-3 pb-4 text-sm font-medium transition ${
+                                            className={`relative flex items-center gap-3 rounded-2xl px-3 pt-3 pb-4 text-sm font-medium transition [&:has(button:hover)]:bg-[color-mix(in_srgb,var(--hover-color)_10%,transparent)] ${
                                                 isComplete
                                                     ? "bg-(--game-accent)/10"
                                                     : ""
                                             }`}
+                                            style={
+                                                {
+                                                    "--hover-color": meta.color,
+                                                } as React.CSSProperties
+                                            }
                                         >
                                             <div
                                                 className={`flex min-w-0 flex-1 items-center gap-4 transition ${
@@ -145,7 +150,7 @@ export default function SectionContent({
                                                         aria-pressed={
                                                             focusedType === type
                                                         }
-                                                        className="shrink-0 cursor-pointer rounded-lg transition-transform hover:scale-105 active:scale-95 outline-2 outline-offset-2"
+                                                        className="shrink-0 cursor-pointer rounded-lg transition-transform hover:scale-105 active:scale-95 outline-2 outline-offset-2 peer"
                                                         style={{
                                                             outlineColor:
                                                                 focusedType ===
@@ -174,7 +179,7 @@ export default function SectionContent({
                                                 </Tooltip>
 
                                                 <div className="min-w-0 flex-1">
-                                                    <div className="flex items-center justify-between gap-2">
+                                                    <div className="flex items-center justify-between gap-2 cursor-default">
                                                         <span className="block font-bold text-base text-white/90">
                                                             {name}
                                                         </span>
