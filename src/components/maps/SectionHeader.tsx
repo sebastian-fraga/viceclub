@@ -79,7 +79,7 @@ export default function SectionHeader({
                 </span>
             </button>
 
-            <div className="flex shrink-0 gap-1.5">
+            <div className="flex shrink-0 gap-2">
                 <Tooltip
                     label={i18n(
                         shown === true
