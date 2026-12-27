@@ -86,8 +86,6 @@ export default function GameMapCanvas({
 
     const {
         hiddenTypes,
-        isolated,
-        selectedMarker,
         selectedCollectible,
         setSelectedCollectible,
         focusTarget,
@@ -158,9 +156,32 @@ export default function GameMapCanvas({
         });
     }, [selectedCollectible, height]);
 
+    const selectedKey = selectedCollectible
+        ? `${selectedCollectible.type}_${selectedCollectible.collectible.id}`
+        : null;
+
+    const popupProps = selectedCollectible
+        ? {
+              collectible: selectedCollectible.collectible,
+              type: selectedCollectible.type,
+              totalForType: selectedCollectible.totalForType,
+              isCompleted: completedIds.has(selectedKey!),
+              onToggleComplete: () => toggleCollectible(selectedKey!),
+              onClose: () => setSelectedCollectible(null),
+              gameId,
+              variant: imageVariant,
+              theme,
+          }
+        : null;
+
+    const mobileRoot =
+        typeof document !== "undefined"
+            ? document.getElementById("map-main")
+            : null;
+
     return (
         <section className="flex h-full w-full flex-col items-center">
-            <div className="max-w-fit py-8 max-xl:py-6 max-mobile:py-4">
+            <div className="max-w-fit py-8 max-xl:py-6 max-mobile:sr-only">
                 <Title
                     label={i18n("maps.title", {
                         fullName: gameInfo?.fullName,
@@ -176,7 +197,7 @@ export default function GameMapCanvas({
                 className="flex min-h-0 min-w-0 w-full max-w-460 flex-1 gap-3 px-12 pb-12 max-2xl:px-8 max-2xl:pb-8 max-xl:px-6 max-xl:pb-6 max-lg:px-4 max-lg:pb-4 max-mobile:flex-col max-mobile:gap-3 max-mobile:px-3 max-mobile:pb-0"
             >
                 <div className="relative min-h-0 min-w-0 flex-1 max-mobile:flex-none">
-                    <div className="relative min-h-0 min-w-0 h-full overflow-hidden rounded-4xl bg-slate-800/30 bg-[radial-gradient(color-mix(in_oklab,var(--color-indigo-300)_15%,transparent)_1px,transparent_1px)] bg-size-[22px_22px] shadow-2xl shadow-slate-700/25 max-xl:rounded-3xl max-mobile:mb-0 max-mobile:h-[65vh] max-mobile:min-h-100 max-mobile:max-h-162.5">
+                    <div className="relative min-h-0 min-w-0 h-full overflow-hidden rounded-4xl bg-slate-800/30 bg-[radial-gradient(color-mix(in_oklab,var(--color-indigo-300)_15%,transparent)_1px,transparent_1px)] bg-size-[22px_22px] shadow-2xl shadow-slate-700/25 max-xl:rounded-3xl max-mobile:mb-0 max-mobile:h-[calc(100dvh-5rem)]">
                         <MapContainer
                             ref={mapRef}
                             crs={gameCRS}
@@ -187,7 +208,7 @@ export default function GameMapCanvas({
                             zoomSnap={0.5}
                             zoomControl={false}
                             attributionControl={false}
-                            className="h-full w-full bg-slate-900/70 z-0 "
+                            className="h-full w-full bg-slate-900/70 z-0"
                         >
                             <TileLayer
                                 url={tilesUrl}
@@ -203,11 +224,7 @@ export default function GameMapCanvas({
                                 height={height}
                                 data={visibleData}
                                 completedIds={completedIds}
-                                selectedId={
-                                    selectedCollectible
-                                        ? `${selectedCollectible.type}_${selectedCollectible.collectible.id}`
-                                        : null
-                                }
+                                selectedId={selectedKey}
                                 onSelect={(collectible, type, totalForType) => {
                                     const fullTotal =
                                         Object.values(data).find(
@@ -235,70 +252,27 @@ export default function GameMapCanvas({
 
                             <ZoomControls />
 
-                            {selectedCollectible && (
-                                <div className="max-mobile:hidden">
-                                    <MapMarkerPopup
-                                        ref={popupRef}
-                                        collectible={
-                                            selectedCollectible.collectible
-                                        }
-                                        type={selectedCollectible.type}
-                                        totalForType={
-                                            selectedCollectible.totalForType
-                                        }
-                                        isCompleted={completedIds.has(
-                                            `${selectedCollectible.type}_${selectedCollectible.collectible.id}`,
-                                        )}
-                                        onToggleComplete={() =>
-                                            toggleCollectible(
-                                                `${selectedCollectible.type}_${selectedCollectible.collectible.id}`,
-                                            )
-                                        }
-                                        onClose={() =>
-                                            setSelectedCollectible(null)
-                                        }
-                                        gameId={gameId}
-                                        variant={imageVariant}
-                                        theme={theme}
-                                    />
-                                </div>
-                            )}
-
                             <div className="pointer-events-none absolute inset-0">
                                 <CoordinatesPicker height={height} />
                             </div>
                         </MapContainer>
 
-                        {selectedCollectible &&
-                            typeof document !== "undefined" &&
-                            document.getElementById("map-main") &&
+                        {popupProps && (
+                            <div className="max-mobile:hidden">
+                                <MapMarkerPopup
+                                    ref={popupRef}
+                                    {...popupProps}
+                                />
+                            </div>
+                        )}
+
+                        {popupProps &&
+                            mobileRoot &&
                             createPortal(
                                 <div className="hidden max-mobile:block">
-                                    <MapMarkerPopup
-                                        collectible={
-                                            selectedCollectible.collectible
-                                        }
-                                        type={selectedCollectible.type}
-                                        totalForType={
-                                            selectedCollectible.totalForType
-                                        }
-                                        isCompleted={completedIds.has(
-                                            `${selectedCollectible.type}_${selectedCollectible.collectible.id}`,
-                                        )}
-                                        onToggleComplete={() =>
-                                            toggleCollectible(
-                                                `${selectedCollectible.type}_${selectedCollectible.collectible.id}`,
-                                            )
-                                        }
-                                        onClose={() =>
-                                            setSelectedCollectible(null)
-                                        }
-                                        gameId={gameId}
-                                        variant={imageVariant}
-                                        theme={theme}
-                                    />
+                                    <MapMarkerPopup {...popupProps} />
                                 </div>,
-                                document.getElementById("map-main")!,
+                                mobileRoot,
                             )}
                     </div>
                 </div>

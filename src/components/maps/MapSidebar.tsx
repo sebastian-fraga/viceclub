@@ -82,9 +82,9 @@ export default function MapSidebar({
 
     useScrollLock(isOpen);
 
-    if (sections.length === 0) return null;
-
     const isAtBottom = useIsAtBottom();
+
+    if (sections.length === 0) return null;
 
     return (
         <>
@@ -236,9 +236,16 @@ export default function MapSidebar({
                                                         />
 
                                                         <SectionContent
-                                                            onFocusType={
-                                                                onFocusType
-                                                            }
+                                                            onFocusType={(
+                                                                type,
+                                                            ) => {
+                                                                setIsOpen(
+                                                                    false,
+                                                                );
+                                                                onFocusType(
+                                                                    type,
+                                                                );
+                                                            }}
                                                             focusedType={
                                                                 focusedType
                                                             }
