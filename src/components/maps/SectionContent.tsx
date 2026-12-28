@@ -174,7 +174,7 @@ export default function SectionContent({
                                                 </Tooltip>
 
                                                 <div className="flex min-w-0 flex-1 flex-col gap-2">
-                                                    <div className="flex cursor-default items-start justify-between gap-2">
+                                                    <div className="flex cursor-default items-center justify-between gap-2">
                                                         <span className="min-w-0 text-base/5 font-bold text-balance text-white/90">
                                                             {name}
                                                         </span>
