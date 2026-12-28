@@ -54,7 +54,7 @@ export default function SectionContent({
                     }}
                     className="overflow-hidden"
                 >
-                    <ul className="px-3 pb-3">
+                    <ul className="flex flex-col gap-2 px-3 pb-3">
                         {getRenderableTypes(section, markers).map(
                             ([type, items]) => {
                                 const marker = markers?.[type];
@@ -82,7 +82,7 @@ export default function SectionContent({
                                 return (
                                     <li
                                         key={type}
-                                        className="relative mb-2 overflow-hidden rounded-2xl"
+                                        className="relative overflow-hidden rounded-2xl"
                                     >
                                         {isComplete && (
                                             <motion.div
@@ -94,19 +94,14 @@ export default function SectionContent({
                                         )}
 
                                         <div
-                                            className={`relative flex items-center gap-3 rounded-2xl px-3 pt-3 pb-4 text-sm font-medium transition [&:has(button:hover)]:bg-[color-mix(in_srgb,var(--hover-color)_10%,transparent)] ${
+                                            className={`relative flex items-center gap-3 rounded-2xl p-3 text-sm font-medium transition [&:has(button:hover)]:bg-[color-mix(in_srgb,var(--game-accent)_10%,transparent)] ${
                                                 isComplete
                                                     ? "bg-(--game-accent)/10"
                                                     : ""
                                             }`}
-                                            style={
-                                                {
-                                                    "--hover-color": meta.color,
-                                                } as React.CSSProperties
-                                            }
                                         >
                                             <div
-                                                className={`flex min-w-0 flex-1 items-center gap-4 transition ${
+                                                className={`flex min-w-0 flex-1 items-center gap-3 transition ${
                                                     isHidden
                                                         ? "opacity-40 grayscale-70"
                                                         : "opacity-100"
@@ -164,7 +159,7 @@ export default function SectionContent({
                                                             alt={i18n(
                                                                 "maps.accessibility.collectibleImage",
                                                             )}
-                                                            className="h-12 w-12 rounded-lg object-contain p-1"
+                                                            className="block h-12 w-12 rounded-lg object-contain p-1"
                                                             style={{
                                                                 background:
                                                                     colorGradient(
@@ -178,14 +173,14 @@ export default function SectionContent({
                                                     </button>
                                                 </Tooltip>
 
-                                                <div className="min-w-0 flex-1">
-                                                    <div className="flex items-center justify-between gap-2 cursor-default">
-                                                        <span className="block font-bold text-base text-white/90">
+                                                <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                                    <div className="flex cursor-default items-start justify-between gap-2">
+                                                        <span className="min-w-0 text-base/5 font-bold text-balance text-white/90">
                                                             {name}
                                                         </span>
 
                                                         <div
-                                                            className={`flex shrink-0 items-center gap-1 rounded-full ml-0.5 px-5 py-1.5 text-xs ${
+                                                            className={`flex shrink-0 items-center gap-0.5 rounded-full px-2 py-1 text-[11px]/3 tabular-nums ${
                                                                 isComplete
                                                                     ? "bg-(--game-accent)/20"
                                                                     : "bg-white/10"
@@ -196,23 +191,21 @@ export default function SectionContent({
                                                                     completedCount >
                                                                     0
                                                                         ? "font-bold text-white"
-                                                                        : "text-white/90"
+                                                                        : "text-white/60"
                                                                 }
                                                             >
                                                                 {completedCount}
                                                             </span>
-
                                                             <span className="text-white/30">
                                                                 /
                                                             </span>
-
                                                             <span className="text-white/60">
                                                                 {items.length}
                                                             </span>
                                                         </div>
                                                     </div>
 
-                                                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                                                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                                                         <motion.div
                                                             className="h-full rounded-full bg-(--game-accent)"
                                                             inherit={false}
@@ -231,7 +224,7 @@ export default function SectionContent({
                                                 </div>
                                             </div>
 
-                                            <div className="relative z-20 flex shrink-0 gap-1.5">
+                                            <div className="relative z-20 flex shrink-0 gap-1">
                                                 <Tooltip
                                                     label={i18n(
                                                         isHidden
