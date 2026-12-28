@@ -95,7 +95,7 @@ const MapMarkerPopup = forwardRef<HTMLDivElement, MapMarkerPopupProps>(
                         onMouseDown={(e) => e.stopPropagation()}
                         onDoubleClick={(e) => e.stopPropagation()}
                         onWheel={(e) => e.stopPropagation()}
-                        className="absolute z-2000 top-4 left-4 w-[min(26rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl bg-(--button-bg)/90 text-white shadow-2xl shadow-black/70 backdrop-blur-md max-mobile:fixed max-mobile:inset-x-3 max-mobile:top-auto max-mobile:bottom-3 max-mobile:w-auto max-mobile:max-h-[calc(100dvh-6rem)]"
+                        className="absolute z-2000 top-4 left-4 w-[min(26rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-2xl bg-(--button-bg-hover) max-mobile:bg-(--button-bg-hover)/90 text-white shadow-2xl shadow-black/70 max-mobile:backdrop-blur-md max-mobile:fixed max-mobile:inset-x-3 max-mobile:top-auto max-mobile:bottom-3 max-mobile:w-auto max-mobile:max-h-[calc(100dvh-6rem)]"
                         style={themeToCssVars(theme)}
                         initial={{ y: "100%", opacity: 0 }}
                         animate={{
@@ -117,29 +117,33 @@ const MapMarkerPopup = forwardRef<HTMLDivElement, MapMarkerPopupProps>(
                             },
                         }}
                     >
-                        <div className="flex flex-col gap-4 p-4 font-body max-mobile:gap-3 max-mobile:p-3">
-                            <div className="flex items-center justify-between gap-2">
-                                <div className="flex min-w-0 items-center gap-2">
-                                    <span className="truncate font-body-condensed text-lg">
-                                        {displayLabel}
-                                    </span>
+                        <div className="flex flex-col gap-3 p-4 font-body max-mobile:p-3">
+                            <div className="flex flex-col gap-1">
+                                <div className="flex items-center justify-between gap-3">
+                                    <div className="flex min-w-0 items-center gap-2">
+                                        <span className="truncate font-body-condensed text-lg">
+                                            {displayLabel}
+                                        </span>
 
-                                    {totalForType > 1 && (
-                                        <CountBadge count={collectible.id} />
-                                    )}
+                                        {totalForType > 1 && (
+                                            <CountBadge
+                                                count={collectible.id}
+                                            />
+                                        )}
+                                    </div>
+
+                                    <CloseButton onClick={onClose} />
                                 </div>
 
-                                <CloseButton onClick={onClose} />
+                                {collectible.description && (
+                                    <p className="text-[13px] leading-relaxed text-pretty text-white/80">
+                                        {getDescription(
+                                            collectible.description,
+                                            lang,
+                                        )}
+                                    </p>
+                                )}
                             </div>
-
-                            {collectible.description && (
-                                <p className="text-[13px] leading-relaxed text-pretty text-white/80">
-                                    {getDescription(
-                                        collectible.description,
-                                        lang,
-                                    )}
-                                </p>
-                            )}
 
                             <RequirementsPanel
                                 requirements={collectible.requirements}
