@@ -91,10 +91,6 @@ export default function NotificationBanner() {
 
         request
             .then((data) => {
-                console.log("[Banner] Data:", data);
-                console.log("[Banner] Preview ID:", previewId);
-                console.log("[Banner] Active:", data?.active);
-                console.log("[Banner] ID:", data?._id);
                 if (!data) return;
 
                 if (
