@@ -109,6 +109,8 @@ export default function useSettings() {
         language: i18n.language,
     }));
 
+    const [loaded, setLoaded] = useState(false);
+
     useEffect(() => {
         try {
             const storedSettings = loadSettings<SettingsState>();
@@ -116,6 +118,7 @@ export default function useSettings() {
                 getValidStoredSettings(storedSettings),
             );
             setSettings((prev) => ({ ...prev, ...validStoredSettings }));
+            setLoaded(true);
         } catch (err) {
             console.warn("useSettings: failed to load stored settings", err);
         }
@@ -152,48 +155,42 @@ export default function useSettings() {
         };
     }, []);
 
-    const setSetting = useCallback(
-        (id: string, value: SettingsValue) => {
-            if (id === "language") {
-                void navigateToLanguage(value as Language);
-                return;
+    const setSetting = useCallback((id: string, value: SettingsValue) => {
+        if (id === "language") {
+            void navigateToLanguage(value as Language);
+            return;
+        }
+
+        setSettings((prev) => {
+            const newSettings: SettingsState = {
+                ...prev,
+                [id]: value,
+            };
+
+            if (id === "platform-family") {
+                const family = value as PlatformFamily | "default";
+                const platformOptions = getPlatformOptions(family);
+                newSettings.platform =
+                    platformOptions.length === 1 && platformOptions[0]
+                        ? platformOptions[0].value
+                        : "default";
             }
 
-            setSettings((prev) => {
-                const newSettings: SettingsState = {
-                    ...prev,
-                    [id]: value,
-                };
+            try {
+                saveSettings(withoutLanguage(newSettings));
+            } catch {}
 
-                if (id === "platform-family") {
-                    const family = value as PlatformFamily | "default";
-                    const platformOptions = getPlatformOptions(family);
-                    newSettings.platform =
-                        platformOptions.length === 1 && platformOptions[0]
-                            ? platformOptions[0].value
-                            : "default";
-                }
+            window.dispatchEvent(
+                new CustomEvent("settings-change", {
+                    detail: newSettings,
+                }),
+            );
 
-                try {
-                    saveSettings(withoutLanguage(newSettings));
-                } catch {}
+            return newSettings;
+        });
+    }, []);
 
-                window.dispatchEvent(
-                    new CustomEvent("settings-change", {
-                        detail: newSettings,
-                    }),
-                );
+    const getSetting = useCallback((id: string) => settings[id], [settings]);
 
-                return newSettings;
-            });
-        },
-        [],
-    );
-
-    const getSetting = useCallback(
-        (id: string) => settings[id],
-        [settings],
-    );
-
-    return { settings, setSetting, getSetting };
+    return { settings, setSetting, getSetting, loaded };
 }
