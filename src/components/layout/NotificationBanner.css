@@ -1,3 +1,7 @@
+:root {
+    --anchor-color: hsl(289, 28%, 40%);
+}
+
 html:has(dialog[open]) {
     overflow: hidden;
 }
@@ -22,6 +26,7 @@ html:has(dialog[open]) {
 
 .banner-modal :is(h1, h2, h3, h4, h5, h6) {
     font-size: 1.8rem;
+    line-height: 1.15;
     font-family: var(--font-body-condensed);
 }
 
@@ -44,13 +49,15 @@ html:has(dialog[open]) {
 }
 
 .banner-modal a {
-    color: hsl(289, 28%, 29%);
+    color: var(--anchor-color);
     font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 4px;
-    transition: color 0.4s ease;
+    text-underline-offset: 2px;
+    padding: 2px 1px;
+    transition: color 0.2s ease, background-color 0.2s ease;
 
     &:hover {
-        color: hsl(289, 28%, 59%);
+        background-color: var(--anchor-color);
+        color: white;
     }
 }
