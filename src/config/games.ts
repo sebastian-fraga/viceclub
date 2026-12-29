@@ -6,7 +6,7 @@ import {
     IconDeviceGamepad2Filled,
     IconHome,
     IconHomeFilled,
-    IconListCheck,
+    IconList,
     IconMap,
     IconMapFilled,
     IconPhoto,
@@ -45,7 +45,7 @@ export const SECTIONS_METADATA: Record<SectionId, SectionMeta> = {
     },
     "100": {
         label: "sidebar.sections.checklist",
-        icon: IconListCheck,
+        icon: IconList,
     },
     artworks: {
         label: "sidebar.sections.artworks",
