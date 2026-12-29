@@ -61,11 +61,8 @@ export function ChecklistPanel({
         section.items.length > 0 &&
         section.items.every((item) => checked[item.id]);
 
-    // Hasta tener progreso y ajustes guardados no se conoce el orden real
     const ready = loaded && settingsLoaded;
 
-    // Una categoría recién completada espera antes de moverse u ocultarse,
-    // para que se llegue a ver pintada
     const completedKey = sections
         .filter(isComplete)
         .map((section) => section.id)
@@ -82,7 +79,6 @@ export function ChecklistPanel({
     }, [completedKey, ready]);
 
     const settledIds = new Set(settledKey?.split("|"));
-    // Al desmarcar vuelve al instante; solo la salida se demora
     const isSettled = (section: ChecklistSectionData) =>
         isComplete(section) && settledIds.has(section.id);
 
@@ -95,7 +91,6 @@ export function ChecklistPanel({
     const pendingSections = completedAtBottom
         ? visibleSections.filter((section) => !isSettled(section))
         : visibleSections;
-    // Sin filtrar por hideCompleted: el grupo entero se oculta como un bloque
     const completedSections = completedAtBottom
         ? sections.filter(isSettled)
         : [];
@@ -194,7 +189,6 @@ export function ChecklistPanel({
                 />
             </motion.div>
 
-            {/* Hijo directo del contenedor para que sticky dure toda la lista */}
             <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -235,9 +229,6 @@ export function ChecklistPanel({
                 </button>
             </motion.div>
 
-            {/* Sin gap: el espacio va dentro de cada fila para que colapse con ella */}
-            {/* La key fuerza un montaje limpio al terminar de cargar o al
-                cambiar el ajuste. invisible mantiene la lista en el HTML */}
             <div
                 key={`${listReady}-${completedAtBottom}`}
                 className={`flex flex-col ${listReady ? "" : "invisible"}`}
@@ -272,8 +263,6 @@ export function ChecklistPanel({
                                 <h2>{t("checklist.completedSection")}</h2>
                             </div>
 
-                            {/* initial={false}: al aparecer el grupo, las filas
-                                ya tienen su altura y no animan dos veces */}
                             <AnimatePresence initial={false}>
                                 {completedSections.map(renderSection)}
                             </AnimatePresence>
