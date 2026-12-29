@@ -48,10 +48,18 @@ const GRADIENTS = {
     violet: {
         bg: "from-[#907FC1] via-[#b684cf] to-[#907FC1]",
         glow: "bg-[#cc98e2]",
+        pulse: {
+            from: "hsl(290, 27%, 59%)",
+            to: "hsl(290, 42%, 59%)",
+        },
     },
     orange: {
         bg: "from-[#AD7CB0] via-[#EEBFAE] to-[#AD7CB0]",
         glow: "bg-[#EEBFAE]",
+        pulse: {
+            from: "hsl(26, 51%, 78%)",
+            to: "hsl(26, 81%, 78%)",
+        },
     },
 };
 
@@ -182,6 +190,15 @@ export default function NotificationBanner() {
                         }}
                     >
                         <div className="relative w-full h-full flex justify-center items-center overflow-hidden">
+                            <div
+                                className="banner-pulse"
+                                style={
+                                    {
+                                        "--pulse-from": colors.pulse.from,
+                                        "--pulse-to": colors.pulse.to,
+                                    } as React.CSSProperties
+                                }
+                            />
                             <div
                                 className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-full ${colors.glow} blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-600 z-10 pointer-events-none`}
                             />
