@@ -8,9 +8,9 @@ import { IconProgressAlert } from "@tabler/icons-react";
 import { motion, type Variants } from "framer-motion";
 
 interface CompletionRewardsProps {
+    rewards: CompletionRewardsData[];
     game: GameId;
     variantId: string;
-    rewards: CompletionRewardsData[];
     startDelay?: number;
 }
 
@@ -82,7 +82,7 @@ export default function CompletionRewards({
                     </motion.div>
 
                     <motion.ol
-                        className="relative flex flex-col gap-4"
+                        className="flex flex-col gap-4 max-mobile:gap-2"
                         variants={listVariants}
                     >
                         {rewards.map((reward, index) => {
@@ -91,43 +91,36 @@ export default function CompletionRewards({
                                 : undefined;
 
                             return (
-                                <motion.li
-                                    key={index}
-                                    variants={itemVariants}
-                                    className="group relative flex items-center gap-5 rounded-2xl px-4 max-mobile:pr-26 py-3.5 transition-colors duration-400 bg-(--button-bg)/20 hover:bg-(--button-bg)/50 shadow-(color:--button-bg-hover)/5 max-mobile:gap-3 cursor-default font-body-condensed shadow-lg"
-                                >
-                                    <span className="w-6 shrink-0 text-left text-2xl font-bold tabular-nums leading-none text-(--game-accent) opacity-60 max-mobile:opacity-85 font-body transition-opacity duration-400 group-hover:opacity-100 max-mobile:w-8 max-mobile:text-lg">
-                                        {String(index + 1).padStart(2, "0")}
-                                    </span>
-                                    <div className="flex items-center gap-2">
-                                        <span className="leading-snug text-white/85 transition-colors duration-400 group-hover:text-white">
-                                            {i18n(reward.item)}
+                                <motion.li key={index} variants={itemVariants}>
+                                    <div className="flex items-center gap-3.5 rounded-2xl px-6 py-3 font-body-condensed shadow-2xl transition duration-400 max-mobile:px-5 max-mobile:py-2.5 bg-(--button-bg)/20 hover:bg-(--button-bg)/50 shadow-(color:--button-bg-hover)/5">
+                                        <span className="flex size-6 shrink-0 items-center justify-center text-base font-bold tabular-nums text-(--game-accent)">
+                                            {String(index + 1).padStart(2, "0")}
                                         </span>
-                                        {tooltipText && (
-                                            <Tooltip
-                                                position="bottom"
-                                                mobilePosition="top"
-                                                label={tooltipText}
-                                            >
-                                                <button
-                                                    type="button"
-                                                    className="shrink-0 text-white/40 transition-colors hover:text-white/80 cursor-help"
-                                                    onClick={(e) =>
-                                                        e.stopPropagation()
-                                                    }
-                                                    aria-label={t(
-                                                        "checklist.accessibility.tooltip",
-                                                    )}
+                                        <div className="flex min-w-0 flex-1 items-center gap-2">
+                                            <span className="text-lg font-bold leading-snug text-white/90 cursor-default max-mobile:text-[16px]">
+                                                {i18n(reward.item)}
+                                            </span>
+                                            {tooltipText && (
+                                                <Tooltip
+                                                    position="bottom"
+                                                    mobilePosition="top"
+                                                    label={tooltipText}
                                                 >
-                                                    <span
-                                                        aria-hidden="true"
-                                                        className="flex h-4 w-4 items-center justify-center text-[17px] leading-none"
+                                                    <button
+                                                        type="button"
+                                                        className="shrink-0 cursor-help text-white/40 transition-colors hover:text-white/80"
+                                                        aria-label={t(
+                                                            "checklist.accessibility.tooltip",
+                                                        )}
                                                     >
-                                                        <IconProgressAlert />
-                                                    </span>
-                                                </button>
-                                            </Tooltip>
-                                        )}
+                                                        <IconProgressAlert
+                                                            size={16}
+                                                            aria-hidden="true"
+                                                        />
+                                                    </button>
+                                                </Tooltip>
+                                            )}
+                                        </div>
                                     </div>
                                 </motion.li>
                             );
