@@ -24,7 +24,7 @@ const HERO_IMAGES: HeroImage[] = [
     },
     {
         src: "/assets/images/hero/2.webp",
-        position: "50% -15%",
+        position: "55% -10%",
         mobilePosition: "65% 20%",
         mobileTop: "0%",
     },
