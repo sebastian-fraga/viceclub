@@ -138,8 +138,11 @@ export function SectionGrid({
                         href={allHref}
                         aria-label={
                             showAll
-                                ? `Volver a ${label}🌴`
-                                : `Ver todos los ${images.length} elementos de ${label}🌴`
+                                ? t("common.buttons.goBack")
+                                : t("artworks.aria.seeAll", {
+                                      count: images.length,
+                                      label,
+                                  })
                         }
                         className="flex h-7 shrink-0 items-center justify-end gap-2 text-lg text-violet-200 transition-colors duration-250 hover:text-yellow-100 max-mobile:text-sm max-mobile:w-fit"
                     >
