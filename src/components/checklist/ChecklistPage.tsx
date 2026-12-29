@@ -68,7 +68,7 @@ export default function ChecklistPage({
     return (
         <div
             style={themeToCssVars(activeTheme)}
-            className="w-full max-w-350 mx-auto max-mobile:px-4 mobile:px-6 flex flex-col gap-22 mb-12 mt-8"
+            className="w-full max-w-350 mx-auto max-mobile:px-4 mobile:px-6 flex flex-col gap-32 mb-12 mt-8"
         >
             <ChecklistContainer
                 game={game}
