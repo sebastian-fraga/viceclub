@@ -11,7 +11,8 @@ import { useEffect, useRef, useState } from "react";
 type HeroImage = {
     src: string;
     position?: string;
-    mobilePosition?: string;    mobileTop?: string;
+    mobilePosition?: string;
+    mobileTop?: string;
 };
 
 const HERO_IMAGES: HeroImage[] = [
@@ -164,7 +165,7 @@ export default function Hero() {
               };
 
     return (
-        <section className="relative flex bg-[#171723] h-[calc(100dvh-var(--header-height))] min-h-125 w-full items-end justify-start overflow-hidden pl-22 max-mobile:pl-0 max-mobile:border-none border-b-2 border-slate-100/10">
+        <section className="relative flex bg-[#171723] h-[calc(100dvh-var(--header-height)-var(--banner-height))] transition-[height] duration-700 min-h-125 w-full items-end justify-start overflow-hidden pl-22 max-mobile:pl-0 max-mobile:border-none border-b-2 border-slate-100/10">
             <div className="absolute inset-0 z-0" aria-hidden="true">
                 <AnimatePresence mode="sync">
                     <motion.img
