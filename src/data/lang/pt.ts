@@ -1089,10 +1089,13 @@ export default {
     },
     checklist: {
         title: "Lista para 100% de {{fullName}}",
+        completedSection: "Seções concluídas:",
         progress: "Progression",
         markAsCompleted: "Marcar como concluído",
         markAsIncomplete: "Marcar como não concluído",
         mapLocation: "Ver localização no mapa",
+        hideCompleted: "Ocultar concluídas",
+        allCompleted: "Você concluiu tudo!",
         accessibility: {
             entryIcon: "Ícone de checklist",
         },
@@ -1105,6 +1108,9 @@ export default {
     },
     artworks: {
         title: "Artes de {{fullName}}",
+        aria: {
+            seeAll: "Ver todas as {{count}} imagens de {{label}}",
+        },
         categories: {
             artworks: "Artes",
             screenshots: "Capturas de tela",
@@ -1549,6 +1555,16 @@ export default {
                             changed:
                                 "{{value}} será seu console padrão ao selecionar conteúdo.",
                         },
+                    },
+                },
+            },
+            checklist: {
+                items: {
+                    1: { name: "Mostrar confete ao completar 100%" },
+                    2: {
+                        name: "Enviar seções concluídas para o final",
+                        description:
+                            "Elas serão movidas automaticamente para uma área separada abaixo do conteúdo",
                     },
                 },
             },

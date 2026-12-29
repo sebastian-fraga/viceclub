@@ -1089,10 +1089,15 @@ export default {
     },
     checklist: {
         title: "100% Checklist for {{fullName}}",
+        completedSection: "Completed sections:",
+
         progress: "Progress",
         markAsCompleted: "Mark as completed",
         markAsIncomplete: "Mark as incomplete",
         mapLocation: "View location on map",
+        hideCompleted: "Hide completed",
+        allCompleted: "You've completed everything!",
+
         accessibility: {
             entryIcon: "Checklist icon",
         },
@@ -1105,6 +1110,9 @@ export default {
     },
     artworks: {
         title: "{{fullName}} artworks",
+        aria: {
+            seeAll: "View all {{count}} images of {{label}}",
+        },
         categories: {
             artworks: "Artworks",
             screenshots: "Screenshots",
@@ -1545,6 +1553,16 @@ export default {
                             changed:
                                 "{{value}} will be your default console when selecting content.",
                         },
+                    },
+                },
+            },
+            checklist: {
+                items: {
+                    1: { name: "Show confetti when reaching 100%" },
+                    2: {
+                        name: "Move completed sections to the bottom",
+                        description:
+                            "They'll automatically move to a separate area below the content",
                     },
                 },
             },
