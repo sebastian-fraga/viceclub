@@ -61,11 +61,25 @@ export function ChecklistItem({
           )
         : null;
     return (
-        <li
-            className={`group rounded-4xl transition duration-500 ${
+        <motion.li
+            initial={{ height: 0, opacity: 0, overflow: "hidden" }}
+            animate={{
+                height: "auto",
+                opacity: 1,
+                transitionEnd: { overflow: "visible" },
+            }}
+            exit={{
+                height: 0,
+                opacity: 0,
+                marginTop: -6,
+                overflow: "hidden",
+                transition: { duration: 0.25, delay: 0.15 },
+            }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className={`group rounded-md transition-colors duration-300 ${
                 checked
-                    ? "bg-(--game-accent)/6 hover:bg-(--game-accent)/15"
-                    : "bg-(--button-bg)/15 hover:bg-(--button-bg)/30"
+                    ? "bg-[color-mix(in_srgb,var(--game-accent)_12%,transparent)] hover:bg-[color-mix(in_srgb,var(--game-accent)_24%,transparent)]"
+                    : "bg-[color-mix(in_srgb,var(--button-bg)_14%,transparent)] hover:bg-[color-mix(in_srgb,var(--button-bg)_88%,transparent)]"
             }`}
             data-id={item.id}
         >
@@ -77,6 +91,7 @@ export function ChecklistItem({
                 tabIndex={0}
                 onClick={() => onToggle(item.id)}
                 onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
                     if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
                         onToggle(item.id);
@@ -143,7 +158,7 @@ export function ChecklistItem({
                           ))
                         : item.text && (
                               <span
-                                  className={`flex items-center gap-2 text-sm transition-colors duration-200 group-hover:text-white/80 ${
+                                  className={`flex items-center gap-2 text-sm transition-colors group-hover:text-white/80 ${
                                       checked
                                           ? "text-indigo-100/50 line-through decoration-white/30"
                                           : "text-indigo-100/90"
@@ -252,6 +267,6 @@ export function ChecklistItem({
                     )}
                 </AnimatePresence>
             )}
-        </li>
+        </motion.li>
     );
 }
